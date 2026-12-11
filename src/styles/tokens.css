@@ -1,0 +1,77 @@
+/*
+ * ZenGcar design tokens. Palette sampled from the client's logo and checked for WCAG AA
+ * (ratios in docs/DESIGN.md). Tailwind's default palette is switched off so nothing off-brand
+ * can slip in.
+ */
+@theme {
+  --color-*: initial;
+
+  --color-ink-950: #0a0c0f;
+  --color-ink-900: #15181c;
+  --color-graphite-900: #121519;
+  --color-graphite-800: #1a1e23;
+  --color-graphite-700: #2a2f36;
+  --color-dusk-900: #0e1a2e;
+  --color-dusk-600: #3a5a80;
+  --color-dusk-200: #a9c1dd;
+  --color-mist-50: #f5f7f9;
+  --color-mist-100: #eceff3;
+  --color-dawn-50: #eef2f7;
+  --color-silver-300: #c3c8ce;
+  --color-grey-600: #5e6268;
+  --color-charcoal-600: #45484d;
+  --color-royal-600: #1e4f92;
+  --color-royal-700: #183f75;
+  --color-azure-500: #1a9ad3;
+  --color-azure-300: #6cc4ea;
+  --color-whatsapp: #25d366;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-sans: var(--font-archivo), "Archivo Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-hindi: var(--font-anek), "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", sans-serif;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --radius-card: 12px;
+  --radius-panel: 20px;
+  --radius-pill: 999px;
+
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+}
+
+:root {
+  /* Durations (doctrine M3). */
+  --dur-press: 100ms;
+  --dur-hover-in: 150ms;
+  --dur-hover-out: 120ms;
+  --dur-colour: 200ms;
+  --dur-menu: 220ms;
+  --dur-sheet-open: 380ms;
+  --dur-sheet-close: 280ms;
+  --dur-moment: 700ms;
+
+  /* Layout. */
+  --content-max: 1360px;
+  --gutter: clamp(20px, 5vw, 96px);
+  --section-pad: clamp(96px, 14vw, 192px);
+  --nav-offset: 88px;
+
+  /* Type scale (fluid, doctrine T2). */
+  --fs-display-xl: clamp(2.5rem, 1.45rem + 4.6vw, 6rem);
+  --fs-display-l: clamp(2.25rem, 1.3rem + 3.6vw, 4.5rem);
+  --fs-display-m: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+  --fs-figure-xl: clamp(2.5rem, 1.6rem + 3.6vw, 5rem);
+  --fs-title: 1.25rem;
+  --fs-body-l: 1.125rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.875rem;
+  --fs-hindi: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+}

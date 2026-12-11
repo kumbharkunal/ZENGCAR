@@ -1,0 +1,9 @@
+fonttools==4.69.1
+brotli
+vtracer
+pillow
+numpy
+uharfbuzz
+shapely
+scikit-image
+scipy
