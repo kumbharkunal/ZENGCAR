@@ -1,0 +1,19 @@
+# Only what the build needs goes to Vercel.
+.design-skills
+_client-assets
+.claude
+.mcp.json
+skills-lock.json
+node_modules
+.next
+.git
+docs
+tests
+test-results
+playwright-report
+blob-report
+scripts
+assets/fonts/src
+public/images/raw
+*.log
+.env*
