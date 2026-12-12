@@ -1,8 +1,10 @@
 /**
  * Page copy. Every claim here traces to src/content/sources.ts through the content files;
  * nothing is invented. Rules (docs/DESIGN_DOCTRINE.md W1–W7): buttons are a verb and an object,
- * no em dashes, no exclamation marks, no hype words.
+ * no em dashes, no exclamation marks, no hype words. Unknown terms become an invitation to ask
+ * on WhatsApp, never a guess.
  */
+
 export const meta = {
   title: "ZenGcar · New cars on a 5-year lease in Hisar",
   description:
@@ -10,9 +12,172 @@ export const meta = {
   ogTitle: "Brand-new cars on a five-year lease in Hisar",
 };
 
+export const nav = {
+  links: [
+    { href: "#how", id: "how", label: "How it works" },
+    { href: "#calculator", id: "calculator", label: "Calculator" },
+    { href: "#cars", id: "cars", label: "Cars" },
+    { href: "#reviews", id: "reviews", label: "Reviews" },
+    { href: "#visit", id: "visit", label: "Visit" },
+  ],
+  cta: "Get my quote",
+  home: "ZenGcar home",
+  open: "Open menu",
+  close: "Close menu",
+  whatsapp: "Chat with ZenGcar on WhatsApp",
+  call: "Call",
+  chat: "WhatsApp",
+  directions: "Directions",
+};
+
 export const hero = {
   title: "Brand-new cars on a five-year lease in Hisar",
+  /** The same title, broken where it reads best. Three lines at 390px (doctrine T2). */
+  titleLines: ["Brand-new cars", "on a five-year", "lease in Hisar"],
   lead: "Pay once. Drive it for five years, return it, and get 50% of what you paid back.",
   primary: "Get my quote",
   secondary: "See how it works",
+  whatsapp: "Chat on WhatsApp",
+  proof: "Rated 4.9 from 65 Google reviews",
+};
+
+/** The worked example: their own October 2026 Nexon CNG offer. */
+export const offer = {
+  title: "Drive More. Worry Less.",
+  intro: "Our October offer on a Tata Nexon CNG, worked through from the car's price to what five years cost you.",
+  steps: [
+    { key: "price", label: "A new Tata Nexon CNG", note: "The price we quoted with the offer." },
+    { key: "pay", label: "You pay once", note: "One payment covers all five years." },
+    { key: "back", label: "Comes back after five years", note: "Return the car and 50% of your payment comes back." },
+    { key: "net", label: "Your net for five years", note: "About 20% of the car's price." },
+  ],
+  cta: "See your numbers",
+  source: "October 2026 offer.",
+  legendNet: "Your net",
+  legendBack: "Comes back after five years",
+};
+
+export const road = {
+  title: "Five years, start to finish",
+  intro: "From choosing the car to getting half your payment back.",
+  skip: "Skip to your numbers",
+  steps: [
+    { id: "choose", year: 0, title: "Choose your car", body: "We lease brand-new cars in every segment. Tell us the model you want." },
+    { id: "pay", year: 0, title: "Pay once", body: "One payment covers all five years." },
+    { id: "home", year: 0, title: "Drive it home", body: "Collect your new car from our lot in Patel Nagar, Hisar." },
+    { id: "drive", year: 1, title: "Drive it for five years", body: "It's your car for the whole term. Ask us what comes with it." },
+    { id: "return", year: 5, title: "Return it, get 50% back", body: "Hand the car back after five years and 50% of what you paid comes back to you." },
+  ],
+  asks: [
+    { label: "Insurance", question: "Is insurance included for the five years?" },
+    { label: "Servicing", question: "Who looks after servicing during the lease?" },
+    { label: "Kilometre limit", question: "Is there a kilometre limit?" },
+    { label: "Documents", question: "What documents do I need?" },
+  ],
+  cta: "Get my quote",
+  year: "Year",
+};
+
+export const compare = {
+  title: "Buying, or leasing with ZenGcar",
+  intro: "Two ways into a new car, side by side.",
+  buy: "Buying",
+  lease: "Leasing with ZenGcar",
+  rows: [
+    { topic: "Up front", buy: "The full price, or a down payment and a loan.", lease: "One payment, made once." },
+    { topic: "After five years", buy: "You keep a five-year-old car and whatever it's worth.", lease: "You return it and get 50% of your payment back." },
+    { topic: "Choice", buy: "Any car you can pay for or finance.", lease: "Brand-new cars in every segment." },
+  ],
+  cta: "Ask about your car",
+};
+
+export const calc = {
+  title: "Your numbers",
+  intro: "Pick a car from our recent offers, or enter a price.",
+  modes: { car: "Pick a car", price: "Enter a price" },
+  carLabel: "Car",
+  priceLabel: "Car price",
+  priceHelp: "For example 8,70,000 or 8.7 lakh.",
+  rule: "Uses our stated rule of 50% of the car's price. Recent offers came in lower.",
+  pay: "You pay once",
+  back: "Back after five years",
+  net: "Your net for five years",
+  month: "Works out to about",
+  perMonth: "a month",
+  monthNote: "Shown monthly only to compare. It leaves out fuel, insurance and what your money could earn elsewhere.",
+  shareOf: "of the car's price",
+  askTitle: "Ask for today's price",
+  askBody: "We haven't posted an amount for this car yet. Message us and we'll send today's.",
+  cta: "Get this quote on WhatsApp",
+  askCta: "Ask for today's price",
+  tooHigh: "Above ₹50 lakh? Ask us.",
+  tooLow: "The calculator starts at ₹5 lakh.",
+  invalid: "Enter a price in rupees, like 8,70,000 or 8.7 lakh.",
+  december: "₹21,000 off cars in stock this December. Ask us how it applies.",
+};
+
+export const cars = {
+  title: "Ready to lease",
+  intro: "Cars from our recent posts. Ask for today's price on any of them.",
+  all: "All",
+  payOnce: "once",
+  back: "back after 5 years",
+  askPrice: "Ask for today's price",
+  enquire: "Ask about this car",
+  prev: "Previous cars",
+  next: "Next cars",
+  filter: "Filter cars by type",
+  more: "Looking for another model?",
+  moreCta: "Ask us on WhatsApp",
+};
+
+export const deliveries = {
+  title: "Drive today",
+  intro: "Recent handovers, newest first. Each one links to the reel on our Instagram.",
+  watch: "Watch on Instagram",
+  follow: "Follow @zengcar",
+};
+
+export const proof = {
+  title: "Rated 4.9 by the people who lease from us",
+  checked: "Ratings as of 12 December 2026.",
+  google: "Read the Google reviews",
+  justdial: "See the Justdial ratings",
+  reels: "Customers in their own words",
+  reviewLink: "A customer review, 26 Nov 2026",
+  repeatLink: "A repeat customer with 5+ cars in 4–5 months",
+  photoCaption: "Our office on Kaimri–Mangali Road",
+};
+
+export const faq = {
+  title: "Questions people ask first",
+  ask: "Ask on WhatsApp",
+  unknown: "We'll walk you through it on WhatsApp.",
+};
+
+export const visit = {
+  title: "Visit us in Patel Nagar",
+  hours: "Message us to fix a time.",
+  call: "Call us",
+  whatsapp: "Chat on WhatsApp",
+  directions: "Get directions",
+  mapLabel: "Map: ZenGcar on Kaimri–Mangali Road, near Detailing Mafia, Patel Nagar, Hisar",
+  mapCredit: "Map data © OpenStreetMap contributors",
+  pin: "ZenGcar",
+  flyover: "Hisar Bypass flyover",
+};
+
+export const finalCta = {
+  title: "Tell us which car you want",
+  body: "Send us the model on WhatsApp and we'll share today's amount.",
+  primary: "Chat on WhatsApp",
+  secondary: "Call us",
+};
+
+export const footer = {
+  indicative: "Figures are indicative. Final terms from ZenGcar.",
+  follow: "Follow ZenGcar",
+  explore: "On this page",
+  contact: "Contact",
+  copyright: "© 2026 ZenGcar, Hisar",
 };

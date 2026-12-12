@@ -1,0 +1,181 @@
+/* ---------------------------------------------------------------------------
+ * Motion that runs without JavaScript: the intro, the hero entrance and the odometer.
+ * Scroll-linked motion lives in src/components/motion/enhancers.
+ * ------------------------------------------------------------------------- */
+
+/* Lenis (desktop only, added by the runtime). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+@keyframes zg-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 14px));
+  }
+}
+@keyframes zg-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes zg-settle {
+  from {
+    transform: scale(1.05);
+  }
+}
+@keyframes zg-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ---- Intro: the lanes arrive (first visit only, under 1.2s) -------------- */
+.intro {
+  display: none;
+}
+html.intro .intro,
+html.intro-done .intro {
+  display: block;
+}
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background: linear-gradient(180deg, #0a1425 0%, #10203a 40%, #223b5b 78%, #36557a 100%);
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 0 58%, 100% 58%, 100% 58%, 0 58%, 0 58%);
+  animation: zg-intro-open 340ms var(--ease-move) 860ms both;
+}
+html.intro-done .intro {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 200ms var(--ease-out),
+    visibility 0s linear 200ms;
+}
+@keyframes zg-intro-open {
+  to {
+    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 0 -2%, 100% -2%, 100% 102%, 0 102%, 0 -2%);
+  }
+}
+.intro-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(320px, 64vw);
+  height: auto;
+  translate: -50% -50%;
+  animation:
+    zg-g-light 240ms var(--ease-out) 560ms both,
+    zg-intro-logo-out 180ms var(--ease-out) 820ms both;
+}
+.intro-logo .zg-mark-grey {
+  animation: zg-wipe 420ms var(--ease-out) 60ms both;
+}
+.intro-logo .zg-mark-blue {
+  animation: zg-wipe 420ms var(--ease-out) 180ms both;
+}
+.intro-logo .zg-word {
+  animation: zg-fade 420ms var(--ease-out) 220ms both;
+}
+@keyframes zg-g-light {
+  from {
+    --logo-g-a: #9aa1a9;
+    --logo-g-b: #5e6268;
+  }
+}
+@keyframes zg-intro-logo-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---- Hero entrance: lines rise from first paint (no JS) ----------------- */
+.hero-line {
+  display: block;
+  animation: zg-rise 700ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 40ms);
+}
+.hero-scene-inner {
+  animation: zg-settle 1200ms var(--ease-out) both;
+}
+@media (max-width: 47.99rem) {
+  .hero-line {
+    --rise: 12px;
+  }
+}
+
+/* ---- Odometer ------------------------------------------------------------ */
+.odo {
+  position: relative;
+  display: inline-grid;
+  vertical-align: top;
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+  --odo-h: 1.12em;
+}
+.odo-t {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: flex-start;
+  line-height: var(--odo-h);
+  transition:
+    opacity 300ms var(--ease-out),
+    transform 300ms var(--ease-out);
+}
+.odo-t[data-entering] {
+  opacity: 0;
+  transform: translateY(0.3em);
+  transition: none;
+}
+.odo-t[data-leaving] {
+  opacity: 0;
+  transform: translateY(-0.3em);
+  transition-duration: 200ms;
+}
+.odo-d {
+  display: inline-block;
+  height: var(--odo-h);
+  overflow: clip;
+}
+.odo-s {
+  display: block;
+  white-space: pre;
+  text-align: center;
+  line-height: var(--odo-h);
+  transform: translateY(calc(var(--d, 0) * var(--odo-h) * -1));
+  transition: transform 640ms var(--ease-out) calc(var(--r, 0) * 30ms);
+}
+.odo-c {
+  display: inline-block;
+}
+.odo--end {
+  justify-items: end;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .odo-s {
+    transition: none;
+  }
+  .odo-t,
+  .odo-t[data-entering],
+  .odo-t[data-leaving] {
+    transform: none;
+    transition-property: opacity;
+    transition-duration: 150ms;
+  }
+}

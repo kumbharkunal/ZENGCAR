@@ -1,0 +1,481 @@
+/* Base: themes, type, controls. Imported before component styles so they can override it. */
+/* ---------------------------------------------------------------------------
+ * Themes. Each section sets data-theme; components read these variables.
+ * Day/dawn: royal is the only action colour. Dusk/night: the primary button
+ * flips to a mist fill with an ink label (royal on graphite is 2.26:1).
+ * ------------------------------------------------------------------------- */
+:root,
+[data-theme="day"] {
+  --bg: var(--color-mist-50);
+  --surface: var(--color-mist-100);
+  --fg: var(--color-ink-900);
+  --fg-2: var(--color-charcoal-600);
+  --fg-3: var(--color-grey-600);
+  --line: rgb(21 24 28 / 0.1);
+  --line-strong: rgb(21 24 28 / 0.2);
+  --accent: var(--color-royal-600);
+  --focus: var(--color-royal-600);
+  --btn-bg: var(--color-royal-600);
+  --btn-bg-hover: var(--color-royal-700);
+  --btn-fg: var(--color-mist-50);
+  --lane: rgb(21 24 28 / 0.22);
+  --logo-grey-a: #3d4045;
+  --logo-grey-b: #8a8f94;
+  --logo-blue-a: #1e4f92;
+  --logo-blue-b: #2a78b4;
+  --logo-blue-c: #1a9ad3;
+  --logo-word: var(--color-charcoal-600);
+  --logo-g-a: #1a9ad3;
+  --logo-g-b: #1e4f92;
+}
+
+[data-theme="dawn"] {
+  --bg: var(--color-dawn-50);
+  --surface: var(--color-mist-50);
+}
+
+[data-theme="night"],
+[data-theme="dusk"],
+.logo-night,
+.theme-night {
+  --bg: var(--color-graphite-900);
+  --surface: var(--color-graphite-800);
+  --fg: var(--color-mist-100);
+  --fg-2: var(--color-silver-300);
+  --fg-3: #9aa1a9;
+  --line: rgb(255 255 255 / 0.1);
+  --line-strong: rgb(255 255 255 / 0.2);
+  --accent: var(--color-azure-300);
+  --focus: var(--color-azure-300);
+  --btn-bg: var(--color-mist-50);
+  --btn-bg-hover: #dfe4ea;
+  --btn-fg: var(--color-ink-900);
+  --lane: rgb(255 255 255 / 0.24);
+  --logo-grey-a: #8a9198;
+  --logo-grey-b: #d3d8dd;
+  --logo-blue-a: #2f6dbb;
+  --logo-blue-b: #3d8fd0;
+  --logo-blue-c: #6cc4ea;
+  --logo-word: var(--color-mist-100);
+  --logo-g-a: #6cc4ea;
+  --logo-g-b: #1a9ad3;
+}
+
+[data-theme="dusk"] {
+  --bg: var(--color-dusk-900);
+}
+
+[data-theme] {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+/* ---------------------------------------------------------------------------
+ * Base
+ * ------------------------------------------------------------------------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--nav-offset);
+  --sb-track: var(--color-mist-50);
+}
+
+html[data-tint="night"],
+html[data-tint="dusk"] {
+  --sb-track: var(--color-graphite-900);
+}
+
+body {
+  margin: 0;
+  background: var(--color-mist-50);
+  color: var(--color-ink-900);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  font-stretch: 100%;
+  font-weight: 400;
+  font-feature-settings: "kern", "liga";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  caret-color: var(--color-royal-600);
+  accent-color: var(--color-royal-600);
+  overflow-x: clip;
+}
+
+::selection {
+  background: rgb(26 154 211 / 0.28);
+  color: inherit;
+}
+
+img,
+svg,
+video,
+picture {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+[id] {
+  scroll-margin-top: var(--nav-offset);
+}
+
+/* Custom scrollbar. Chrome 121+ ignores ::-webkit-scrollbar when scrollbar-color is set,
+ * so scrollbar-color only goes to browsers without the pseudo-element (Firefox). */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--sb-track);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-royal-600), var(--color-azure-500));
+  border: 2px solid var(--sb-track);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--color-royal-700), var(--color-royal-600));
+}
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--color-royal-600) var(--sb-track);
+    scrollbar-width: thin;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Layout
+ * ------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-pad);
+}
+
+.measure {
+  max-width: 62ch;
+}
+
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: 12px;
+  z-index: 100;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--color-royal-600);
+  color: var(--color-mist-50);
+  font-weight: 560;
+  transform: translateY(-160%);
+  transition: transform 200ms var(--ease-out);
+}
+.skip-link:focus-visible {
+  transform: none;
+  outline-color: var(--color-azure-300);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * Type (doctrine T1-T8). Archivo's width axis is the expression:
+ * expanded for display, figures and labels; normal width for text.
+ * ------------------------------------------------------------------------- */
+.t-display-xl,
+.t-display-l,
+.t-display-m,
+.t-figure,
+.t-title,
+.t-label {
+  font-weight: 560;
+  font-variant-numeric: lining-nums;
+}
+
+.t-display-xl {
+  font-size: var(--fs-display-xl);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  font-stretch: 116%;
+}
+.t-display-l {
+  font-size: var(--fs-display-l);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-stretch: 115%;
+}
+.t-display-m {
+  font-size: var(--fs-display-m);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  font-stretch: 110%;
+}
+.t-figure {
+  font-size: var(--fs-figure-xl);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-stretch: 112%;
+  font-weight: 520;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.t-title {
+  font-size: var(--fs-title);
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  font-stretch: 105%;
+  font-weight: 600;
+}
+.t-body-l {
+  font-size: var(--fs-body-l);
+  line-height: 1.6;
+}
+.t-small {
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  letter-spacing: 0.005em;
+  font-weight: 450;
+}
+.t-label {
+  font-size: var(--fs-label);
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  font-stretch: 112%;
+}
+.t-num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+:where(h1, h2, h3).t-display-xl,
+:where(h1, h2, h3).t-display-l,
+:where(h1, h2, h3).t-display-m {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* Light text on dark gets a touch more air (T5). */
+:where([data-theme="night"], [data-theme="dusk"]) :is(.t-display-xl, .t-display-l, .t-display-m) {
+  letter-spacing: calc(var(--track, -0.02em) + 0.01em);
+}
+:where([data-theme="night"], [data-theme="dusk"]) :is(p, .t-body-l, .t-small) {
+  letter-spacing: 0.01em;
+  line-height: 1.65;
+}
+
+.hindi {
+  font-family: var(--font-hindi);
+  font-size: var(--fs-hindi);
+  line-height: 1.4;
+  font-weight: 500;
+  font-stretch: 110%;
+  letter-spacing: 0;
+}
+
+.text-2 {
+  color: var(--fg-2);
+}
+.text-3 {
+  color: var(--fg-3);
+}
+
+.link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-thickness var(--dur-hover-out) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    text-decoration-thickness: 2px;
+    transition-duration: var(--dur-hover-in);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Controls. Pills for what you press; 12px for what you look at.
+ * Press: 1px down and scale .98 in 100ms. Hover only on fine pointers.
+ * ------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-size: 1rem;
+  font-weight: 560;
+  font-stretch: 108%;
+  letter-spacing: 0.005em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition:
+    background-color var(--dur-hover-out) var(--ease-out),
+    color var(--dur-hover-out) var(--ease-out),
+    box-shadow var(--dur-hover-out) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+.btn-primary {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.btn-wa {
+  background: transparent;
+  color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  padding-inline: 1.1rem 1.35rem;
+}
+.btn-sm {
+  min-height: 44px;
+  padding-inline: 1.1rem;
+  font-size: 0.9375rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background: var(--btn-bg-hover);
+    transition-duration: var(--dur-hover-in);
+  }
+  .btn-ghost:hover,
+  .btn-wa:hover {
+    box-shadow: inset 0 0 0 1px var(--fg-2);
+    transition-duration: var(--dur-hover-in);
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  font-stretch: 106%;
+  line-height: 1.2;
+  transition:
+    background-color var(--dur-colour) var(--ease-out),
+    box-shadow var(--dur-colour) var(--ease-out),
+    color var(--dur-colour) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+.chip:active {
+  transform: translateY(1px) scale(0.98);
+}
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover {
+    box-shadow: inset 0 0 0 1px var(--fg-2);
+  }
+}
+
+.card {
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.hairline {
+  height: 1px;
+  background: var(--line);
+  border: 0;
+}
+
+/* Lane line: the logo's dashed centre line, 2:3 dash to gap (12/18), round caps. */
+.lane {
+  --lane-color: var(--lane);
+  height: 2px;
+  background-image: linear-gradient(90deg, var(--lane-color) 0 12px, transparent 12px 30px);
+  background-size: 30px 2px;
+  border-radius: 2px;
+}
+
+/* Sky transitions between bands: blue-hour gradients, never a flat mid-grey. */
+.sky {
+  height: clamp(120px, 20vw, 300px);
+  pointer-events: none;
+}
+.sky--dusk-day {
+  background: linear-gradient(180deg, var(--color-dusk-900), #2c4766 30%, var(--color-dusk-200) 68%, var(--color-mist-50));
+}
+.sky--day-night {
+  background: linear-gradient(180deg, var(--color-mist-50), #d7e1ec 22%, #7e98b7 48%, #26384f 74%, var(--color-graphite-900));
+}
+.sky--night-dawn {
+  background: linear-gradient(180deg, var(--color-graphite-900), #1a2a40 28%, #48688d 55%, #b9cbe0 80%, var(--color-dawn-50));
+}
+
+/* ---------------------------------------------------------------------------
+ * Offer flags. The inline head script sets html[data-offers] before first paint,
+ * so an expired note is never rendered and never shifts the layout.
+ * ------------------------------------------------------------------------- */
+[data-offer] {
+  display: none;
+}
+html[data-offers~="dec-2026"] [data-offer="dec-2026"] {
+  display: revert;
+}
+
+/* ---------------------------------------------------------------------------
+ * Reduced motion: calm but complete (doctrine M12). Feedback and short fades stay.
+ * ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  .btn:active,
+  .chip:active {
+    transform: none;
+  }
+}

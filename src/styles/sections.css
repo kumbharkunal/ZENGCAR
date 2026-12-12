@@ -1,0 +1,196 @@
+/* ---------------------------------------------------------------------------
+ * Sections, top to bottom. Phone-first; the hero switches composition by aspect ratio
+ * (portrait phones and tablets get the tall road scene).
+ * ------------------------------------------------------------------------- */
+
+section[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Two sections in the same band share one gap, not two. */
+.section[data-theme="day"] + .section[data-theme="day"],
+.section[data-theme="night"] + .section[data-theme="night"],
+.section[data-theme="dawn"] + .section[data-theme="dawn"] {
+  padding-top: 0;
+}
+
+/* ---- Hero (dusk) ------------------------------------------------------------ */
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: clip;
+}
+.hero-scene {
+  --hz: calc(max(56.25vw, 100%) * 0.4);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+}
+.hero-push,
+.hero-scene-inner {
+  position: absolute;
+  inset: 0;
+  transform-origin: 72% 60%;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.scene--tall {
+  display: none;
+}
+.hero-mist {
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  pointer-events: none;
+  /* The texture repeats sideways; a soft vertical fade keeps the layer from showing an edge. */
+  -webkit-mask-repeat: repeat-x, no-repeat;
+  mask-repeat: repeat-x, no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.hero-mist--far {
+  height: 360px;
+  bottom: calc(var(--hz) - 64px);
+  background: rgb(169 193 221 / 0.34);
+  -webkit-mask-image: url(/textures/mist-far.webp), linear-gradient(transparent, #000 30%, #000 55%, transparent);
+  mask-image: url(/textures/mist-far.webp), linear-gradient(transparent, #000 30%, #000 55%, transparent);
+  -webkit-mask-size: 1600px 360px, 100% 100%;
+  mask-size: 1600px 360px, 100% 100%;
+}
+.hero-mist--near {
+  height: 300px;
+  bottom: calc(var(--hz) - 230px);
+  background: rgb(205 220 236 / 0.16);
+  -webkit-mask-image: url(/textures/mist-near.webp), linear-gradient(transparent, #000 30%, #000 60%, transparent);
+  mask-image: url(/textures/mist-near.webp), linear-gradient(transparent, #000 30%, #000 60%, transparent);
+  -webkit-mask-size: 1600px 300px, 100% 100%;
+  mask-size: 1600px 300px, 100% 100%;
+}
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(8 16 30 / 0.6) 0%, rgb(8 16 30 / 0.32) 38%, rgb(8 16 30 / 0) 62%);
+}
+
+.hero-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(28px, 4.5vh, 48px);
+  min-height: 100svh;
+  padding-top: calc(var(--nav-offset) + 32px);
+  padding-bottom: clamp(48px, 9vh, 104px);
+}
+.hero-bottom {
+  max-width: 46rem;
+}
+@media (min-width: 48rem) {
+  .hero-title .hero-line {
+    white-space: nowrap;
+  }
+}
+.hero-hindi {
+  margin-top: 20px;
+  color: var(--fg-2);
+}
+.hero-lead {
+  max-width: 34ch;
+  color: var(--fg-2);
+}
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.hero-proof {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 20px;
+  font-size: var(--fs-small);
+  font-weight: 450;
+  color: var(--fg-2);
+}
+.hero-proof svg {
+  width: 16px;
+  height: 16px;
+  color: var(--fg);
+}
+.hero-proof span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color var(--dur-hover-out) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-proof:hover span {
+    text-decoration-color: currentColor;
+    transition-duration: var(--dur-hover-in);
+  }
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .hero-scene {
+    --hz: calc(max(177.78vw, 100%) * 0.4375);
+  }
+  .hero-push,
+  .hero-scene-inner {
+    transform-origin: 54% 56%;
+  }
+  .scene--wide {
+    display: none;
+  }
+  .scene--tall {
+    display: block;
+  }
+  .hero-mist--far {
+    height: 240px;
+    bottom: calc(var(--hz) - 40px);
+    -webkit-mask-size: 1066px 240px, 100% 100%;
+    mask-size: 1066px 240px, 100% 100%;
+  }
+  .hero-mist--near {
+    height: 200px;
+    bottom: calc(var(--hz) - 160px);
+    -webkit-mask-size: 1066px 200px, 100% 100%;
+    mask-size: 1066px 200px, 100% 100%;
+  }
+  .hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgb(8 16 30 / 0.3) 0%,
+      rgb(8 16 30 / 0) 34%,
+      rgb(10 12 15 / 0) 58%,
+      rgb(10 12 15 / 0.55) 78%,
+      rgb(10 12 15 / 0.78) 100%
+    );
+  }
+  .hero-content {
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: calc(var(--nav-offset) + 12px);
+    padding-bottom: max(28px, env(safe-area-inset-bottom));
+  }
+  .hero-lead {
+    max-width: 40ch;
+  }
+  .hero-ctas {
+    flex-direction: column;
+    max-width: 30rem;
+  }
+}
+@media (max-width: 359px) {
+  .hero-title {
+    font-size: 2.125rem;
+  }
+}

@@ -100,6 +100,11 @@ export const sources = {
     url: ig("DdrLyArTY5w"),
     seen: SEEN,
   },
+  delivery9Dec: { label: "Instagram, 9 Dec 2026", url: ig("Dgu6QcBTzgh"), seen: SEEN },
+  delivery25Nov: { label: "Instagram, 25 Nov 2026", url: ig("DgKazR8TdzP"), seen: SEEN },
+  delivery16Nov: { label: "Instagram, 16 Nov 2026", url: ig("DfymBfRTwD5"), seen: SEEN },
+  delivery11Nov: { label: "Instagram, 11 Nov 2026", url: ig("DfmA5-6zRjE"), seen: SEEN },
+  delivery9Nov: { label: "Instagram, 9 Nov 2026", url: ig("DfhCv2sTUSG"), seen: SEEN },
   mapsPin: {
     label: "Google Maps pin",
     url: "https://maps.app.goo.gl/rtt5RuJQFyF6D9xv7",

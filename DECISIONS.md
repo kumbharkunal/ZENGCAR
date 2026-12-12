@@ -26,3 +26,18 @@ Calls made while building, newest last. Design calls made in planning are in `do
 - **Procedural mist** (`scripts/mist.mjs`): two seeded fog layers at half size (42 KB together) that CSS scales up; soft fog loses nothing at half resolution.
 - **Icons on a dusk tile.** The grey ribbons vanish on dark tab strips, so every icon puts the night-tint mark on the hero's dusk blue.
 - **OG card reads its files at module scope.** Under Cache Components a file read inside the handler made the route dynamic; at module scope it prerenders at build. It shows the hero photo once that exists.
+
+## Phases 2 to 6: build
+- **Procedural road instead of AI photos.** Without the Chrome extension there is no ChatGPT, so the hero and final CTA draw a blue-hour (and dawn) road in SVG at build time: a 7 m road, 3 m dashes with 4.5 m gaps, true perspective, eucalyptus rows, one oncoming car's headlights. The hero's largest paint is then the headline text, which is good for LCP.
+- **Mist is a mask on a solid colour, not a background image**, so it can never become the LCP element; a vertical fade in the mask keeps the layers from showing an edge.
+- **Hero composition switches by aspect ratio** (portrait at 4:5 or taller gets the tall scene and stacked content), so tablets in portrait get the phone composition.
+- **Lane rail in royal on day and mist on night.** Azure stays rare (doctrine C2).
+- **Offer stage changes per step, not on a continuous scrub.** Each step sets `data-stage`; CSS transitions move the fill and hatch, so a fast scroll retargets them instead of queueing tweens. While the stage runs, the step figures are visually hidden (screen readers still read them) and each step reads as a caption, so no figure shows twice.
+- **Car outlines redrawn to scale**: a generic 4 m compact SUV and sedan (height, wheelbase and wheel size to proportion), no make or model.
+- **The road is built in the browser from the step markers**: path sampled once, car placed by lookup, no MotionPath or DrawSVG plugin. The car holds 55% of the screen height while the road moves under it, parks past the Year 5 stone, and the year counter shows only while it drives. On phones the counter is a round badge over the road so it never covers text.
+- **Lease or buy stacks on phones** (topic, then both answers, ZenGcar's framed) instead of a Buying/Leasing toggle: nothing hidden behind a control.
+- **Cars filter uses a short CSS rise** on the re-rendered row instead of GSAP Flip: one plugin fewer for the same effect.
+- **Selected states stay quieter than the CTA on night** (segmented control, filter chips), so the WhatsApp button stays the brightest thing in the band.
+- **Map from OpenStreetMap, attributed, with no road names except the flyover.** OSM names the nearest main road Bhai Parmanand Marg while the address says Kaimri–Mangali Road; showing both would look like a contradiction. Phones crop in around the pin so labels stay readable.
+- **WhatsApp button hides over the footer**, which has its own WhatsApp link (it was covering the footer text).
+- **Two sections in the same band share one gap** instead of stacking two section paddings.

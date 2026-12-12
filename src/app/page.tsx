@@ -1,30 +1,51 @@
-import { Lockup } from "@/components/brand/Logo";
-import { site } from "@/content/site";
-import { waUrl, helloMessage } from "@/lib/whatsapp";
+import { Enhancers } from "@/components/motion/Enhancers";
+import { NavBar } from "@/components/nav/NavBar";
+import { CalculatorSection } from "@/components/sections/CalculatorSection";
+import { Cars } from "@/components/sections/Cars";
+import { FinalCta, Footer } from "@/components/sections/Closing";
+import { Compare } from "@/components/sections/Compare";
+import { Hero } from "@/components/sections/Hero";
+import { Intro } from "@/components/sections/Intro";
+import { Offer } from "@/components/sections/Offer";
+import { Road } from "@/components/sections/Road";
+import { Deliveries, Faq, Proof } from "@/components/sections/Trust";
+import { Visit } from "@/components/sections/Visit";
 
+/** Mist veil between bands: blue-hour gradients instead of hard cuts. */
+function Sky({ from }: { from: "dusk-day" | "day-night" | "night-dawn" }) {
+  return <div className={`sky sky--${from}`} aria-hidden="true" />;
+}
+
+/**
+ * One drive at blue hour: dusk (arrive), day (understand), night (choose), dawn (trust and start),
+ * night again for the footer. Every section is server-rendered and complete without JavaScript.
+ */
 export default function Home() {
   return (
-    <main id="main">
-      <section data-theme="dusk" className="section flex min-h-svh items-end">
-        <div className="container">
-          <Lockup id="skeleton-logo" className="logo-night mb-16 h-10 w-auto" title="ZenGcar" />
-          <h1 className="t-display-xl max-w-[14ch]">Brand-new cars on a five-year lease in Hisar</h1>
-          <p lang="hi" className="hindi text-2 mt-6">
-            {site.hindi.hero}
-          </p>
-          <p className="t-body-l text-2 measure mt-6">
-            Pay once. Drive it for five years, return it, and get 50% of what you paid back.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <a className="btn btn-primary" href={waUrl(helloMessage)}>
-              Chat on WhatsApp
-            </a>
-            <a className="btn btn-ghost" href={`tel:${site.phone.tel}`}>
-              Call {site.phone.display}
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
+    <>
+      <Intro />
+      <NavBar />
+      <div className="lane-rail" aria-hidden="true">
+        <div className="lane-rail-fill" />
+      </div>
+      <main id="main">
+        <Hero />
+        <Sky from="dusk-day" />
+        <Offer />
+        <Road />
+        <Compare />
+        <Sky from="day-night" />
+        <CalculatorSection />
+        <Cars />
+        <Sky from="night-dawn" />
+        <Deliveries />
+        <Proof />
+        <Faq />
+        <Visit />
+        <FinalCta />
+      </main>
+      <Footer />
+      <Enhancers />
+    </>
   );
 }

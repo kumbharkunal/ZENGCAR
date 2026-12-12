@@ -1,0 +1,107 @@
+import { Wordmark } from "@/components/brand/Logo";
+import { RoadScene, scenes } from "@/components/brand/RoadScene";
+import { WhatsAppGlyph } from "@/components/brand/WhatsAppGlyph";
+import { finalCta, footer, nav } from "@/content/copy";
+import { site } from "@/content/site";
+import { helloMessage, waUrl } from "@/lib/whatsapp";
+
+/** Final call to action (dawn) over the same road at first light. */
+export function FinalCta() {
+  return (
+    <section className="final" data-theme="dawn" data-nav="visit" aria-labelledby="final-title">
+      <div className="final-scene" aria-hidden="true">
+        <RoadScene spec={scenes.dawn} className="scene" />
+      </div>
+      <div className="container final-content">
+        <h2 id="final-title" className="t-display-l">
+          {finalCta.title}
+        </h2>
+        <p className="t-body-l text-2">{finalCta.body}</p>
+        <div className="final-ctas">
+          <a className="btn btn-primary" href={waUrl(helloMessage)}>
+            <WhatsAppGlyph className="h-5 w-5" />
+            {finalCta.primary}
+          </a>
+          <a className="btn btn-ghost" href={`tel:${site.phone.tel}`}>
+            {finalCta.secondary}
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const social = [
+  { label: "Instagram", href: site.social.instagram.url, icon: "/social/instagram.svg" },
+  { label: "Facebook", href: site.social.facebook.url, icon: "/social/facebook.svg" },
+  { label: "Threads", href: site.social.threads.url, icon: "/social/threads-on-dark.svg" },
+];
+
+/** Footer (ink). Signature moment 5: the wordmark rises out of the dark and only the G lights. */
+export function Footer() {
+  return (
+    <footer className="footer" data-theme="night" data-enhance="headlight">
+      <div className="container">
+        <div className="footer-grid">
+          <div className="footer-col">
+            <h2 className="t-label text-3">{footer.contact}</h2>
+            <address>
+              {site.address.line1}
+              <br />
+              {site.address.line2}
+            </address>
+            <p>
+              <a className="footer-link" href={`tel:${site.phone.tel}`}>
+                {site.phone.display}
+              </a>
+            </p>
+            <p>
+              <a className="footer-link" href={`mailto:${site.email}`}>
+                {site.email}
+              </a>
+            </p>
+          </div>
+          <nav className="footer-col" aria-label={footer.explore}>
+            <h2 className="t-label text-3">{footer.explore}</h2>
+            <ul>
+              {nav.links.map((l) => (
+                <li key={l.id}>
+                  <a className="footer-link" href={l.href}>
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="footer-col">
+            <h2 className="t-label text-3">{footer.follow}</h2>
+            <ul className="footer-social">
+              {social.map((s) => (
+                <li key={s.label}>
+                  <a href={s.href} target="_blank" rel="noopener" aria-label={`ZenGcar on ${s.label}`}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={s.icon} alt="" width={24} height={24} loading="lazy" decoding="async" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a className="btn btn-primary btn-sm footer-wa" href={waUrl(helloMessage)}>
+              <WhatsAppGlyph className="h-4 w-4" />
+              {nav.chat}
+            </a>
+          </div>
+        </div>
+
+        <div className="footer-mark" aria-hidden="true">
+          <span className="footer-glow" />
+          <Wordmark id="footer-wordmark" className="footer-wordmark" />
+        </div>
+
+        <div className="footer-base t-small">
+          <p>{footer.copyright}</p>
+          <p>{footer.indicative}</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

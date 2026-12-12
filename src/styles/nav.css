@@ -1,0 +1,602 @@
+/* ---------------------------------------------------------------------------
+ * Floating glass pill, mobile sheet, WhatsApp button and lane rail
+ * (docs/PLAN.md section 6). Only transform, opacity, clip-path and colour move.
+ * ------------------------------------------------------------------------- */
+
+/* Registered so tints cross-fade instead of snapping. */
+@property --logo-grey-a { syntax: "<color>"; inherits: true; initial-value: #3d4045; }
+@property --logo-grey-b { syntax: "<color>"; inherits: true; initial-value: #8a8f94; }
+@property --logo-blue-a { syntax: "<color>"; inherits: true; initial-value: #1e4f92; }
+@property --logo-blue-b { syntax: "<color>"; inherits: true; initial-value: #2a78b4; }
+@property --logo-blue-c { syntax: "<color>"; inherits: true; initial-value: #1a9ad3; }
+@property --logo-word { syntax: "<color>"; inherits: true; initial-value: #45484d; }
+@property --logo-g-a { syntax: "<color>"; inherits: true; initial-value: #1a9ad3; }
+@property --logo-g-b { syntax: "<color>"; inherits: true; initial-value: #1e4f92; }
+@property --rail-track { syntax: "<color>"; inherits: true; initial-value: rgb(21 24 28 / 0.16); }
+@property --rail-fill { syntax: "<color>"; inherits: true; initial-value: #1e4f92; }
+@property --sb-track { syntax: "<color>"; inherits: true; initial-value: #f5f7f9; }
+
+html {
+  scrollbar-gutter: stable;
+  --rail-track: rgb(21 24 28 / 0.16);
+  --rail-fill: var(--color-royal-600);
+  transition:
+    --sb-track var(--dur-colour) var(--ease-out),
+    --rail-track var(--dur-colour) var(--ease-out),
+    --rail-fill var(--dur-colour) var(--ease-out);
+}
+html[data-tint="dusk"],
+html[data-tint="night"] {
+  --rail-track: rgb(255 255 255 / 0.2);
+  --rail-fill: var(--color-mist-100);
+}
+html.menu-open {
+  overflow: hidden;
+}
+
+/* ---- Header ------------------------------------------------------------- */
+.nav {
+  position: fixed;
+  z-index: 50;
+  top: max(12px, env(safe-area-inset-top));
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+  pointer-events: none;
+  transition: transform 320ms var(--ease-out);
+}
+.nav[data-hidden="true"]:not([data-open="true"]) {
+  /* Far enough that the pill's shadow leaves the screen too. */
+  transform: translateY(calc(-100% - 56px));
+  transition-duration: 240ms;
+}
+
+.nav-pill {
+  /* Night set (dusk and night bands, and whenever the sheet is open). */
+  --fg: var(--color-mist-100);
+  --fg-2: var(--color-silver-300);
+  --focus: var(--color-azure-300);
+  --btn-bg: var(--color-mist-50);
+  --btn-bg-hover: #dfe4ea;
+  --btn-fg: var(--color-ink-900);
+  --nav-fill-0: rgb(14 18 24 / 0.42);
+  --nav-fill-1: rgb(14 18 24 / 0.64);
+  --nav-border: rgb(255 255 255 / 0.14);
+  --nav-hi: rgb(255 255 255 / 0.1);
+  --nav-ind: rgb(255 255 255 / 0.12);
+  --logo-grey-a: #8a9198;
+  --logo-grey-b: #d3d8dd;
+  --logo-blue-a: #2f6dbb;
+  --logo-blue-b: #3d8fd0;
+  --logo-blue-c: #6cc4ea;
+  --logo-word: var(--color-mist-100);
+  --logo-g-a: #6cc4ea;
+  --logo-g-b: #1a9ad3;
+  --nav-fill: var(--nav-fill-0);
+
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 1180px;
+  height: 56px;
+  padding-inline: 16px 6px;
+  color: var(--fg);
+  transition:
+    color var(--dur-colour) var(--ease-out),
+    transform 320ms var(--ease-out),
+    --logo-grey-a var(--dur-colour) var(--ease-out),
+    --logo-grey-b var(--dur-colour) var(--ease-out),
+    --logo-blue-a var(--dur-colour) var(--ease-out),
+    --logo-blue-b var(--dur-colour) var(--ease-out),
+    --logo-blue-c var(--dur-colour) var(--ease-out),
+    --logo-word var(--dur-colour) var(--ease-out),
+    --logo-g-a var(--dur-colour) var(--ease-out),
+    --logo-g-b var(--dur-colour) var(--ease-out);
+}
+.nav:is([data-tint="day"], [data-tint="dawn"]):not([data-open="true"]) .nav-pill {
+  --fg: var(--color-ink-900);
+  --fg-2: var(--color-charcoal-600);
+  --focus: var(--color-royal-600);
+  --btn-bg: var(--color-royal-600);
+  --btn-bg-hover: var(--color-royal-700);
+  --btn-fg: var(--color-mist-50);
+  --nav-fill-0: rgb(245 247 249 / 0.62);
+  --nav-fill-1: rgb(245 247 249 / 0.82);
+  --nav-border: rgb(21 24 28 / 0.08);
+  --nav-hi: rgb(255 255 255 / 0.7);
+  --nav-ind: rgb(21 24 28 / 0.06);
+  --logo-grey-a: #3d4045;
+  --logo-grey-b: #8a8f94;
+  --logo-blue-a: #1e4f92;
+  --logo-blue-b: #2a78b4;
+  --logo-blue-c: #1a9ad3;
+  --logo-word: var(--color-charcoal-600);
+  --logo-g-a: #1a9ad3;
+  --logo-g-b: #1e4f92;
+}
+.nav[data-compact="true"] .nav-pill {
+  --nav-fill: var(--nav-fill-1);
+  transform: translateY(-4px);
+}
+
+.nav-glass {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-pill);
+  background-color: var(--nav-fill);
+  box-shadow:
+    inset 0 0 0 1px var(--nav-border),
+    inset 0 1px 0 var(--nav-hi),
+    0 8px 32px -8px rgb(10 12 15 / 0.25);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  transition:
+    background-color var(--dur-colour) var(--ease-out),
+    box-shadow var(--dur-colour) var(--ease-out);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav-pill {
+    --nav-fill-0: rgb(14 18 24 / 0.94);
+    --nav-fill-1: rgb(14 18 24 / 0.94);
+  }
+  .nav:is([data-tint="day"], [data-tint="dawn"]):not([data-open="true"]) .nav-pill {
+    --nav-fill-0: rgb(245 247 249 / 0.94);
+    --nav-fill-1: rgb(245 247 249 / 0.94);
+  }
+}
+
+.nav-home {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding-inline: 6px;
+  margin-left: -6px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+.nav-logo {
+  height: 26px;
+  width: auto;
+  transform-origin: 0 50%;
+  transition: transform 320ms var(--ease-out);
+}
+.nav[data-compact="true"] .nav-logo {
+  transform: scale(0.92);
+}
+
+/* Desktop links with one sliding indicator (clip-path, no layout animation). */
+.nav-desktop {
+  display: none;
+  margin-inline: auto;
+}
+.nav-track {
+  position: relative;
+}
+.nav-indicator {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background: var(--nav-ind);
+  clip-path: inset(0 var(--r, 50%) 0 var(--l, 50%) round var(--radius-pill));
+  opacity: 0;
+  transition:
+    clip-path 300ms var(--ease-move),
+    opacity var(--dur-colour) var(--ease-out),
+    background-color var(--dur-colour) var(--ease-out);
+}
+.nav-indicator[data-visible="true"] {
+  opacity: 1;
+}
+.nav-links {
+  position: relative;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav-links a {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding-inline: 16px;
+  border-radius: var(--radius-pill);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  font-stretch: 106%;
+  letter-spacing: 0.005em;
+  color: var(--fg-2);
+  transition: color var(--dur-hover-out) var(--ease-out);
+}
+.nav-links a[aria-current] {
+  color: var(--fg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-links a:hover {
+    color: var(--fg);
+    transition-duration: var(--dur-hover-in);
+  }
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+.nav-cta {
+  display: none;
+}
+.nav-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--dur-hover-out) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+.nav-icon:active {
+  transform: scale(0.94);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-icon:hover {
+    background-color: var(--nav-ind);
+    transition-duration: var(--dur-hover-in);
+  }
+}
+
+/* Two lines that turn into an X. */
+.burger-line {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 1.5px;
+  margin: -0.75px 0 0 -9px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 240ms var(--ease-out);
+}
+.burger-line:first-child {
+  transform: translateY(-3.5px);
+}
+.burger-line:last-child {
+  transform: translateY(3.5px);
+}
+.nav-burger[aria-expanded="true"] .burger-line:first-child {
+  transform: rotate(45deg);
+}
+.nav-burger[aria-expanded="true"] .burger-line:last-child {
+  transform: rotate(-45deg);
+}
+html:not(.js) .nav-burger {
+  display: none;
+}
+
+/* Scroll progress along the pill's bottom edge (phones and tablets). */
+.nav-progress {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 0;
+  height: 2px;
+  display: none;
+  background: linear-gradient(90deg, currentColor 0 12px, transparent 12px 30px) 0 0 / 30px 2px;
+  opacity: 0.4;
+  clip-path: inset(0 100% 0 0);
+}
+@supports (animation-timeline: scroll()) {
+  .nav-progress {
+    display: block;
+    animation: zg-reveal-x linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes zg-reveal-x {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (min-width: 40rem) {
+  .nav-cta {
+    display: inline-flex;
+  }
+}
+@media (min-width: 64rem) {
+  .nav-pill {
+    height: 64px;
+    padding-inline: 24px 10px;
+  }
+  .nav-logo {
+    height: 28px;
+  }
+  .nav-desktop {
+    display: block;
+  }
+  .nav-actions {
+    margin-left: 0;
+  }
+  .nav-burger,
+  .nav-progress {
+    display: none;
+  }
+}
+
+/* ---- Mobile sheet: grows out of the pill ---------------------------------- */
+.nav-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 48;
+  background: rgb(10 12 15 / 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-colour) var(--ease-out);
+}
+.nav-dim[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nav-sheet {
+  position: fixed;
+  z-index: 49;
+  top: max(8px, env(safe-area-inset-top));
+  bottom: max(8px, env(safe-area-inset-bottom));
+  left: max(8px, env(safe-area-inset-left));
+  right: max(8px, env(safe-area-inset-right));
+  display: flex;
+  flex-direction: column;
+  padding: 88px 24px 24px;
+  border-radius: var(--radius-panel);
+  background: rgb(16 19 23 / 0.97);
+  color: var(--fg);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  clip-path: inset(var(--from-t, 4px) var(--from-r, 4px) var(--from-b, calc(100% - 64px)) var(--from-l, 4px) round 28px);
+  visibility: hidden;
+  transition:
+    clip-path var(--dur-sheet-close) var(--ease-sheet),
+    visibility 0s linear var(--dur-sheet-close);
+}
+.nav-sheet[data-open="true"] {
+  clip-path: inset(0 round var(--radius-panel));
+  visibility: visible;
+  transition:
+    clip-path var(--dur-sheet-open) var(--ease-sheet),
+    visibility 0s;
+}
+
+.sheet-links {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sheet-links a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  font-size: clamp(2rem, 1.4rem + 3vw, 2.5rem);
+  font-weight: 560;
+  font-stretch: 116%;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.sheet-links a::before {
+  content: "";
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--fg-2);
+  transition: width var(--dur-colour) var(--ease-out);
+}
+.sheet-links a[aria-current]::before {
+  width: 14px;
+}
+.sheet-actions {
+  display: grid;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 32px;
+}
+.sheet-actions > .btn {
+  width: 100%;
+}
+.sheet-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sheet-quick > .btn {
+  flex: 1 1 auto;
+  padding-inline: 0.75rem;
+}
+.sheet-social {
+  display: flex;
+  gap: 4px;
+  margin: 16px 0 0 -10px;
+  padding: 0;
+  list-style: none;
+}
+.sheet-social a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+}
+
+/* Items rise in 40ms apart; on close they fade out together (exits don't stagger). */
+.sheet-links li,
+.sheet-actions,
+.sheet-social {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 120ms var(--ease-out),
+    transform 0s linear 120ms;
+}
+.nav-sheet[data-open="true"] :is(.sheet-links li, .sheet-actions, .sheet-social) {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 300ms var(--ease-out) calc(var(--i, 0) * 40ms + 100ms),
+    transform 300ms var(--ease-out) calc(var(--i, 0) * 40ms + 100ms);
+}
+
+@media (max-height: 520px) {
+  .nav-sheet {
+    padding-top: 80px;
+  }
+  .sheet-links {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sheet-links a {
+    min-height: 48px;
+    font-size: 1.75rem;
+  }
+}
+@media (min-width: 64rem) {
+  .nav-sheet,
+  .nav-dim {
+    display: none;
+  }
+}
+
+/* ---- WhatsApp button (after the hero) ------------------------------------- */
+.wa-fab {
+  position: fixed;
+  z-index: 40;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-pill);
+  background: var(--color-whatsapp);
+  box-shadow:
+    0 10px 28px -8px rgb(10 12 15 / 0.45),
+    0 2px 6px rgb(10 12 15 / 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  touch-action: manipulation;
+  transition:
+    opacity var(--dur-colour) var(--ease-out),
+    transform var(--dur-colour) var(--ease-out),
+    visibility 0s linear var(--dur-colour);
+}
+.wa-fab[data-visible="true"]:not([data-menu="true"]) {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity var(--dur-colour) var(--ease-out),
+    transform var(--dur-colour) var(--ease-out),
+    visibility 0s;
+}
+.wa-fab:active {
+  transform: scale(0.96);
+}
+.wa-fab:focus-visible {
+  outline-color: var(--color-royal-600);
+}
+@media (min-width: 64rem) {
+  .wa-fab {
+    right: 28px;
+    bottom: 28px;
+  }
+}
+
+/* ---- Lane rail: the logo's centre line, filling with page progress (desktop) --- */
+.lane-rail {
+  display: none;
+}
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  .lane-rail {
+    position: fixed;
+    z-index: 30;
+    top: 120px;
+    bottom: 48px;
+    left: max(28px, calc((100vw - var(--content-max)) / 2 - 56px));
+    display: block;
+    width: 2px;
+    pointer-events: none;
+    background: linear-gradient(180deg, var(--rail-track) 0 12px, transparent 12px 30px) 0 0 / 2px 30px;
+  }
+}
+.lane-rail-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: var(--rail-fill);
+  transform-origin: 50% 0;
+  transform: scaleY(var(--progress, 0));
+}
+@supports (animation-timeline: scroll()) {
+  .lane-rail-fill {
+    animation: zg-fill-y linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes zg-fill-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .nav-pill,
+  .nav-logo,
+  .burger-line,
+  .wa-fab {
+    transition-property: opacity, color, background-color, visibility;
+  }
+  .nav[data-hidden="true"]:not([data-open="true"]) {
+    transform: none;
+  }
+  .nav[data-compact="true"] .nav-pill,
+  .nav[data-compact="true"] .nav-logo,
+  .wa-fab {
+    transform: none;
+  }
+  .nav-sheet,
+  .nav-sheet[data-open="true"] {
+    clip-path: none;
+    transition: opacity var(--dur-colour) var(--ease-out), visibility 0s linear var(--dur-colour);
+    opacity: 0;
+  }
+  .nav-sheet[data-open="true"] {
+    opacity: 1;
+    transition: opacity var(--dur-colour) var(--ease-out), visibility 0s;
+  }
+  .sheet-links li,
+  .sheet-actions,
+  .sheet-social,
+  .nav-sheet[data-open="true"] :is(.sheet-links li, .sheet-actions, .sheet-social) {
+    transform: none;
+    transition: none;
+    opacity: 1;
+  }
+}
