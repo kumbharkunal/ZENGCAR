@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { meta } from "@/content/copy";
 import { offers } from "@/content/offers";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -22,12 +23,11 @@ const anek = localFont({
   declarations: [{ prop: "font-stretch", value: "110%" }],
 });
 
-const description =
-  "Pay once, drive a brand-new car for five years, return it and get 50% of what you paid back. ZenGcar, Patel Nagar, Hisar.";
+const { description } = meta;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "ZenGcar · New cars on a 5-year lease in Hisar",
+  title: meta.title,
   description,
   applicationName: "ZenGcar",
   alternates: { canonical: "/" },
@@ -36,12 +36,12 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "/",
     siteName: "ZenGcar",
-    title: "Brand-new cars on a five-year lease in Hisar",
+    title: meta.ogTitle,
     description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Brand-new cars on a five-year lease in Hisar",
+    title: meta.ogTitle,
     description,
   },
   formatDetection: { telephone: false, address: false, email: false },

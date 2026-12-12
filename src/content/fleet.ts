@@ -16,7 +16,7 @@ export interface FleetCar {
   statedPrice?: number;
   /** Where the amount came from, shown as a quiet label. */
   amountLabel?: string;
-  /** Key into src/content/media.ts for a face-free frame of their own car. */
+  /** Key into src/content/media.ts: a face-free frame of their own car, from their own reel. */
   image?: string;
   sources: Source[];
 }
@@ -37,6 +37,7 @@ export const fleet: FleetCar[] = [
     leaseAmount: 420_000,
     statedPrice: 1_040_000,
     amountLabel: "October 2026 offer",
+    image: "carNexon",
     sources: [sources.octoberOffer, sources.groundPostCollab],
   },
   {
@@ -48,7 +49,7 @@ export const fleet: FleetCar[] = [
     leaseAmount: 570_000,
     statedPrice: 1_300_000,
     amountLabel: "October 2026 offer",
-    image: "grandVitara",
+    image: "carGrandVitara",
     sources: [sources.octoberOffer, sources.groundPostCollab, sources.grandVitaraReady],
   },
   {
@@ -59,14 +60,15 @@ export const fleet: FleetCar[] = [
     fuel: "CNG",
     leaseAmount: 370_000,
     amountLabel: "October 2026 offer",
-    sources: [sources.octoberOffer, sources.newsCollabAura],
+    image: "carAura",
+    sources: [sources.octoberOffer, sources.newsCollabAura, sources.groundPostCollab],
   },
   {
     id: "mahindra-scorpio-n",
     make: "Mahindra",
     model: "Scorpio-N",
     segment: "SUV",
-    image: "scorpioN",
+    image: "carScorpioN",
     sources: [sources.scorpioNReady],
   },
   {
@@ -88,7 +90,7 @@ export const fleet: FleetCar[] = [
     make: "Mahindra",
     model: "Bolero",
     segment: "SUV",
-    image: "bolero",
+    image: "carBolero",
     sources: [sources.bolero],
   },
   {

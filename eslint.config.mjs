@@ -12,6 +12,13 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local reading material and tooling, never part of the app.
+    ".design-skills/**",
+    "_client-assets/**",
+    ".claude/**",
+    "test-results/**",
+    "playwright-report/**",
+    "docs/lighthouse/**",
   ]),
 ]);
 

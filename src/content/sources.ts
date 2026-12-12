@@ -105,6 +105,17 @@ export const sources = {
     url: "https://maps.app.goo.gl/rtt5RuJQFyF6D9xv7",
     seen: SEEN,
   },
+  /** The same Maps place: category "Leasing service", 4.9 from 65 Google reviews on 12 Dec 2026. */
+  googleReviews: {
+    label: "Google reviews",
+    url: "https://maps.app.goo.gl/rtt5RuJQFyF6D9xv7",
+    seen: SEEN,
+  },
+  threadsProfile: {
+    label: "ZenGcar on Threads",
+    url: "https://www.threads.net/@zengcar",
+    seen: SEEN,
+  },
   justdial: {
     label: "Justdial listing",
     url: "https://www.justdial.com/Hissar/Zengcar-Opposite-Water-Works-Azad-Nagar/9999P1662-1662-260804151758-G7I3_BZDET",
