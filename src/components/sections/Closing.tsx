@@ -1,5 +1,4 @@
 import { Wordmark } from "@/components/brand/Logo";
-import { RoadScene, scenes } from "@/components/brand/RoadScene";
 import { WhatsAppGlyph } from "@/components/brand/WhatsAppGlyph";
 import { finalCta, footer, nav } from "@/content/copy";
 import { site } from "@/content/site";
@@ -10,7 +9,8 @@ export function FinalCta() {
   return (
     <section className="final" data-theme="dawn" data-nav="visit" aria-labelledby="final-title">
       <div className="final-scene" aria-hidden="true">
-        <RoadScene spec={scenes.dawn} className="scene" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="scene" src="/scenes/dawn.svg" alt="" width={1600} height={900} loading="lazy" decoding="async" />
       </div>
       <div className="container final-content">
         <h2 id="final-title" className="t-display-l">

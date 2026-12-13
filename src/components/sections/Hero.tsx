@@ -1,15 +1,19 @@
-import { RoadScene, scenes } from "@/components/brand/RoadScene";
+import { preload } from "react-dom";
 import { hero } from "@/content/copy";
 import { site } from "@/content/site";
 
 const google = site.ratings.find((r) => r.platform === "Google");
 
 /**
- * Hero (dusk). The h1 is the LCP element and is in the HTML from the first byte.
- * Lines rise in with CSS from first paint; the road scene settles; scroll motion is added later
- * by the "hero" enhancer.
+ * Hero (dusk). The h1 is in the HTML from the first byte and rises in with CSS from first paint;
+ * the road scene settles; scroll motion is added later by the "hero" enhancer.
+ * The road scene is the largest paint (an <img>, found by the preload scanner). The two mist
+ * textures are preloaded so they paint with it: as CSS backgrounds they would be found only after
+ * the stylesheet is parsed and styled.
  */
 export function Hero() {
+  preload("/textures/mist-far.webp", { as: "image" });
+  preload("/textures/mist-near.webp", { as: "image" });
   let i = 0;
   const line = () => ({ "--i": i++ }) as React.CSSProperties;
 
@@ -18,8 +22,11 @@ export function Hero() {
       <div className="hero-scene" aria-hidden="true">
         <div className="hero-push">
           <div className="hero-scene-inner">
-            <RoadScene spec={scenes.heroDesktop} className="scene scene--wide" />
-            <RoadScene spec={scenes.heroMobile} className="scene scene--tall" />
+            {/* Static SVG files (src/lib/scene.ts): a phone downloads only the tall one. */}
+            <picture>
+              <source media="(max-aspect-ratio: 4/5)" srcSet="/scenes/hero-tall.svg" width={900} height={1600} />
+              <img className="scene" src="/scenes/hero-wide.svg" alt="" width={1600} height={900} fetchPriority="high" />
+            </picture>
           </div>
         </div>
         <div className="hero-mist hero-mist--far" />

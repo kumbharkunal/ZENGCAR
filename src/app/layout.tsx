@@ -59,14 +59,16 @@ export const viewport: Viewport = {
  * Runs before first paint:
  * - marks JS as available,
  * - turns the intro on for a first visit in this tab (never under reduced motion),
- *   and ends it on the first key, tap, wheel or scroll,
+ *   and ends it on the first key, tap, wheel or scroll. The root classes are
+ *   zg-intro / zg-intro-done: a bare "intro" would match the overlay's own
+ *   `.intro { display: none }` rule and hide the whole document,
  * - flags live offers so expired notes never render (no layout shift).
  */
 const offerWindows = offers.map((o) => [o.id, Date.parse(o.validFrom), Date.parse(o.validUntil)]);
 const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');
 try{var now=Date.now(),live=[],w=${JSON.stringify(offerWindows)};for(var i=0;i<w.length;i++){if(now>=w[i][1]&&now<w[i][2])live.push(w[i][0])}if(live.length)d.setAttribute('data-offers',live.join(' '))}catch(e){}
-try{var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm&&!sessionStorage.getItem('zg-intro')){sessionStorage.setItem('zg-intro','1');d.classList.add('intro');
-var end=function(){d.classList.remove('intro');d.classList.add('intro-done');['keydown','pointerdown','wheel','touchstart','scroll'].forEach(function(t){removeEventListener(t,end,true)})};
+try{var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm&&!sessionStorage.getItem('zg-intro')){sessionStorage.setItem('zg-intro','1');d.classList.add('zg-intro');
+var end=function(){d.classList.remove('zg-intro');d.classList.add('zg-intro-done');['keydown','pointerdown','wheel','touchstart','scroll'].forEach(function(t){removeEventListener(t,end,true)})};
 ['keydown','pointerdown','wheel','touchstart','scroll'].forEach(function(t){addEventListener(t,end,{capture:true,passive:true})});setTimeout(end,1500)}}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

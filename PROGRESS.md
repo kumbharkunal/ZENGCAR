@@ -4,13 +4,13 @@
 |---|---|---|
 | 0 Setup | Done | 21 repos cloned; 11 plugins (project scope); 6 skills; web-design copied; awwwards MCP added. Hook audit done: impeccable disabled for this project, vercel-plugin telemetry off (DECISIONS.md). Planning scrap files deleted. |
 | 1 Scaffold | Done | Next 16.5.1 app, tokens, fonts, brand vectors, content model, unit tests (37 passing). GitHub `main` pushed. Vercel project `zengcar` live at https://zengcar.vercel.app (skeleton). Docs written. Research finished (Justdial, Facebook, Google Maps, zengcar.com and its terms, Threads). Nine face-free reel frames captured. Image pipeline, mist textures, icons, manifest and OG card. "Before" Lighthouse on zengcar.com: Performance 29, Accessibility 83, LCP 7.6 s (median of 3, mobile). |
-| 2 Images | Fallback | The Chrome extension was disconnected, so no ChatGPT images. The hero and final CTA use a procedural blue-hour road drawn in SVG at build time (`RoadScene.tsx`): no photo, nothing real depicted. Prompts stay ready in `docs/IMAGE_PROMPTS.md`; `npm run images` slots them in. |
+| 2 Images | Fallback | The Chrome extension was disconnected, so no ChatGPT images. The hero and final CTA use a procedural blue-hour road drawn in SVG at build time (`src/lib/scene.ts`): no photo, nothing real depicted. Prompts stay ready in `docs/IMAGE_PROMPTS.md`; `npm run images` slots them in. |
 | 3 Nav + motion infra | Done | Glass pill nav (tint by band, compact, hide on scroll down, active indicator), mobile sheet (clip-path from the pill, focus trap, Esc, inert background), WhatsApp button, lane rail and progress hairline on CSS scroll timelines, idle-loaded motion runtime (GSAP + Lenis on fine pointers only). |
 | 4 Intro + hero | Done | CSS-only intro (first visit, never blocks input), hero entrance from first paint, scrubbed push-in and mist drift. |
 | 5 Offer, road, calculator | Done | Offer stage (fill, hatch, odometer), the five-year road (winding road built from the markers, car, stones, year counter), calculator (two modes, odometer results, WhatsApp quote). |
 | 6 Other sections | Done | Lease or buy, cars row, deliveries, proof, FAQ, visit (OSM map with a drawn route), final CTA, footer headlight. |
 | 7 Polish | In progress | Screenshot passes at 390 and 1440: car outlines redrawn to scale, tree line redrawn, offer step captions, gaps between same-band sections, phone year badge, phone map crop. |
-| 8 QA | Not started | |
+| 8 QA | In progress | First production Lighthouse (mobile): Performance 62. Fixed the intro that blanked the page, moved the road scenes to static files, mist to background images, motion to first input, offer contrast (axe). Accessibility now 100 locally. |
 | 9 Deploy + report | Not started | |
 
 ## "Before": zengcar.com, Lighthouse 13 mobile (local, 12 Dec 2026)
@@ -29,3 +29,5 @@ Median: Performance 29, Accessibility 83, LCP 7.6 s, TBT 3,340 ms. Reports: `doc
 - Instagram's sign-up overlay covered element screenshots of the reels. Fallback: frames drawn from the video element into a canvas at native size.
 - Instagram's Delivery highlight needs a login. Skipped; the deliveries section uses the dated delivery reels instead.
 - ChatGPT image generation needs Claude in Chrome, which stayed disconnected. Fallback: procedural SVG scenes (see Phase 2 row). Retried before the final report.
+- The intro's root class matched the overlay's `display: none` rule and hid the whole page on first visits (found in the Phase 8 Lighthouse filmstrip). Fixed; see DECISIONS.md, Phase 8.
+- Local Lighthouse runs and traces on this laptop vary up to 2x between identical runs (busy hybrid-core CPU under 4x throttling). Reported numbers are medians of three, checked against PageSpeed Insights on production.

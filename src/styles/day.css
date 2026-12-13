@@ -20,14 +20,16 @@
 .offer-body {
   display: grid;
 }
+/* Phones: the stage sticks to the very top and pads down past the nav, so its background also
+ * covers the strip under the nav (steps scrolling by never show through above it). */
 .offer-stage {
   position: sticky;
-  top: calc(var(--nav-offset) - 12px);
+  top: 0;
   z-index: 2;
   display: grid;
   gap: 10px;
   margin-inline: calc(var(--gutter) * -1);
-  padding: 12px var(--gutter) 16px;
+  padding: var(--nav-offset) var(--gutter) 16px;
   background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
@@ -153,8 +155,17 @@
   gap: 10px;
   min-height: 32svh;
 }
-.offer.is-live .offer-step:not([data-active]) {
-  opacity: 0.28;
+/* Steps the stage is not showing step back in colour, not opacity, so they still pass
+ * WCAG AA: the label is large text (3.46:1), the note is body text (4.65:1). */
+.offer.is-live .offer-step-label,
+.offer.is-live .offer-step-note {
+  transition: color var(--dur-colour) var(--ease-out);
+}
+.offer.is-live .offer-step:not([data-active]) .offer-step-label {
+  color: #80858c;
+}
+.offer.is-live .offer-step:not([data-active]) .offer-step-note {
+  color: #6b7077;
 }
 .offer-foot {
   display: grid;

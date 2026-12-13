@@ -2,13 +2,16 @@
  * A blue-hour (or dawn) country road, drawn in perspective from the logo's own idea:
  * a two-lane road with a dashed centre line running to the horizon. It stands in for the mood
  * photographs until they exist (docs/IMAGE_PROMPTS.md), and it is never a photo of anything real.
- * Everything is computed here at build time; the browser only paints static SVG.
+ *
+ * Pure string output, no React and no imports, so `scripts/scenes.mjs` can run this file directly
+ * (Node strips the types) and write public/scenes/*.svg. The page shows those files with <img>:
+ * the scenes stay out of the HTML and the RSC payload, never hydrate, and a phone downloads only
+ * the tall composition. tests/unit/scene.test.ts fails if a file is stale.
  */
 
 type Tone = "dusk" | "dawn";
 
 export interface SceneSpec {
-  id: string;
   w: number;
   h: number;
   /** y of the horizon. */
@@ -34,6 +37,7 @@ const EDGE_W = 0.13;
 const EDGE_IN = 0.35;
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
+const r2 = (n: number) => Math.round(n * 100) / 100;
 const pt = (x: number, y: number) => `${r1(x)},${r1(y)}`;
 
 function rng(seed: number) {
@@ -94,7 +98,7 @@ const blob = (x: number, y: number, r: number) =>
 
 /**
  * Six eucalyptus silhouettes, base at (0, 0), about 30 units tall: a thin leaning trunk under an
- * airy crown of overlapping lumps. Placed many times with <use>, so the HTML stays small.
+ * airy crown of overlapping lumps. Placed many times with <use>, so the file stays small.
  */
 function treeShapes(seed: number): string[] {
   const rand = rng(seed);
@@ -189,152 +193,102 @@ const PALETTE = {
   },
 } as const;
 
-export function RoadScene({ spec, className }: { spec: SceneSpec; className?: string }) {
-  const s = spec;
+type Attrs = Record<string, string | number>;
+const attrs = (a: Attrs) =>
+  Object.entries(a)
+    .map(([k, v]) => ` ${k}="${typeof v === "number" ? r2(v) : v}"`)
+    .join("");
+const el = (name: string, a: Attrs, children?: string) =>
+  children === undefined ? `<${name}${attrs(a)}/>` : `<${name}${attrs(a)}>${children}</${name}>`;
+const stop = (offset: string, color: string, opacity?: number | string) =>
+  el("stop", opacity === undefined ? { offset, "stop-color": color } : { offset, "stop-color": color, "stop-opacity": opacity });
+
+/** The scene as a standalone SVG document. Ids are short: each file is its own document. */
+export function sceneSVG(s: SceneSpec): string {
   const p = PALETTE[s.tone];
   const g = geometry(s);
-  const id = s.id;
   const lights = g.lights;
   const shapes = treeShapes(s.seed);
+  const squash = (k: number) => `translate(${s.vpx} ${s.horizon}) scale(1 ${k}) translate(${-s.vpx} ${-s.horizon})`;
   const place = (t: TreeSpot) => `translate(${r1(t.x)} ${r1(t.y)}) scale(${(t.flip ? -t.k : t.k).toFixed(2)} ${t.k.toFixed(2)})`;
+  const ground = { y: s.horizon, width: s.w, height: s.h - s.horizon };
+  const vertical = { x1: 0, y1: s.horizon, x2: 0, y2: s.h, gradientUnits: "userSpaceOnUse" };
+  const dusk = s.tone === "dusk";
+
+  const defs = [
+    el("linearGradient", { id: "sky", x1: 0, y1: 0, x2: 0, y2: 1 }, stop("0", p.sky[0]) + stop(".38", p.sky[1]) + stop(".74", p.sky[2]) + stop("1", p.sky[3])),
+    el(
+      "radialGradient",
+      { id: "glow", cx: s.vpx, cy: s.horizon, r: s.w * 0.42, gradientTransform: squash(dusk ? 0.62 : 0.8), gradientUnits: "userSpaceOnUse" },
+      stop("0", p.glow, dusk ? 0.8 : 0.95) + stop(".45", p.glow, dusk ? 0.22 : 0.45) + stop("1", p.glow, 0),
+    ),
+    el(
+      "radialGradient",
+      { id: "warm", cx: s.vpx, cy: s.horizon, r: s.w * 0.24, gradientTransform: squash(0.16), gradientUnits: "userSpaceOnUse" },
+      stop("0", p.warm, dusk ? 0.5 : 0.75) + stop("1", p.warm, 0),
+    ),
+    el("linearGradient", { id: "field", ...vertical }, stop("0", p.field[0]) + stop(".35", p.field[1]) + stop("1", p.field[2])),
+    el(
+      "radialGradient",
+      { id: "fglow", cx: s.vpx, cy: s.horizon, r: s.w * 0.4, gradientTransform: squash(0.3), gradientUnits: "userSpaceOnUse" },
+      stop("0", p.fieldGlow, ".55") + stop("1", p.fieldGlow, 0),
+    ),
+    el("linearGradient", { id: "road", ...vertical }, stop("0", p.road[0]) + stop(".3", p.road[1]) + stop("1", p.road[2])),
+    el("linearGradient", { id: "paint", ...vertical }, stop("0", p.paint, ".25") + stop(".5", p.paint, ".55") + stop("1", p.paint, ".8")),
+    el("linearGradient", { id: "trees", x1: 0, y1: 0, x2: 0, y2: 1 }, stop(".35", p.trees[0]) + stop("1", p.trees[1])),
+    el("linearGradient", { id: "trees2", x1: 0, y1: 0, x2: 0, y2: 1 }, stop(".35", p.treesNear[0]) + stop("1", p.treesNear[1])),
+    ...shapes.map((d, i) => el("path", { id: `t${i}`, d })),
+    lights
+      ? el("radialGradient", { id: "lamp" }, stop("0", "#fff6e8", ".95") + stop(".18", "#ffe3bd", ".55") + stop("1", "#ffd9a8", 0))
+      : "",
+  ].join("");
+
+  const trees = (layer: "far" | "near") => treeSpots(s, layer).map((t) => el("use", { href: `#t${t.v}`, transform: place(t) })).join("");
+
+  const body = [
+    el("rect", { width: s.w, height: s.horizon + 2, fill: "url(#sky)" }),
+    el("rect", { width: s.w, height: s.horizon + 2, fill: "url(#glow)" }),
+    el("rect", { y: s.horizon - s.h * 0.12, width: s.w, height: s.h * 0.12 + 2, fill: "url(#warm)" }),
+    el("g", { fill: "url(#trees)" }, trees("far")),
+    el("path", { d: hedge(s), fill: p.trees[1] }),
+    el("rect", { ...ground, fill: "url(#field)" }),
+    el("rect", { ...ground, fill: "url(#fglow)" }),
+    el("g", { fill: "url(#trees2)", opacity: ".92" }, trees("near")),
+    el("path", { d: g.rows.join(""), stroke: p.rows, "stroke-opacity": ".05", "stroke-width": 1, fill: "none" }),
+    el("polygon", { points: g.road, fill: "url(#road)" }),
+    el(
+      "g",
+      { fill: "url(#paint)" },
+      g.edges.map((e) => el("polygon", { points: e, opacity: ".7" })).join("") + g.dashes.map((d) => el("polygon", { points: d })).join(""),
+    ),
+    lights
+      ? el(
+          "g",
+          {},
+          [
+            el("ellipse", { cx: lights.x, cy: lights.y + lights.scale * 2.2, rx: lights.scale * 0.7, ry: lights.scale * 2.4, fill: "#ffe3bd", opacity: ".08" }),
+            el("ellipse", { cx: lights.x, cy: lights.y, rx: lights.scale * 9, ry: lights.scale * 2.6, fill: "url(#lamp)", opacity: ".55" }),
+            el("circle", { cx: lights.x - lights.sep / 2, cy: lights.y, r: lights.scale * 2.4, fill: "url(#lamp)" }),
+            el("circle", { cx: lights.x + lights.sep / 2, cy: lights.y, r: lights.scale * 2.4, fill: "url(#lamp)" }),
+            el("circle", { cx: lights.x - lights.sep / 2, cy: lights.y, r: Math.max(0.9, lights.scale * 0.16), fill: "#fff8ee" }),
+            el("circle", { cx: lights.x + lights.sep / 2, cy: lights.y, r: Math.max(0.9, lights.scale * 0.16), fill: "#fff8ee" }),
+          ].join(""),
+        )
+      : "",
+  ].join("");
 
   return (
-    <svg
-      className={className}
-      viewBox={`0 0 ${s.w} ${s.h}`}
-      preserveAspectRatio="xMidYMax slice"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <defs>
-        <linearGradient id={`${id}-sky`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={p.sky[0]} />
-          <stop offset=".38" stopColor={p.sky[1]} />
-          <stop offset=".74" stopColor={p.sky[2]} />
-          <stop offset="1" stopColor={p.sky[3]} />
-        </linearGradient>
-        <radialGradient
-          id={`${id}-glow`}
-          cx={s.vpx}
-          cy={s.horizon}
-          r={s.w * 0.42}
-          gradientTransform={`translate(${s.vpx} ${s.horizon}) scale(1 ${s.tone === "dusk" ? 0.62 : 0.8}) translate(${-s.vpx} ${-s.horizon})`}
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0" stopColor={p.glow} stopOpacity={s.tone === "dusk" ? 0.8 : 0.95} />
-          <stop offset=".45" stopColor={p.glow} stopOpacity={s.tone === "dusk" ? 0.22 : 0.45} />
-          <stop offset="1" stopColor={p.glow} stopOpacity="0" />
-        </radialGradient>
-        <radialGradient
-          id={`${id}-warm`}
-          cx={s.vpx}
-          cy={s.horizon}
-          r={s.w * 0.24}
-          gradientTransform={`translate(${s.vpx} ${s.horizon}) scale(1 0.16) translate(${-s.vpx} ${-s.horizon})`}
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0" stopColor={p.warm} stopOpacity={s.tone === "dusk" ? 0.5 : 0.75} />
-          <stop offset="1" stopColor={p.warm} stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id={`${id}-field`} x1="0" y1={s.horizon} x2="0" y2={s.h} gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor={p.field[0]} />
-          <stop offset=".35" stopColor={p.field[1]} />
-          <stop offset="1" stopColor={p.field[2]} />
-        </linearGradient>
-        <radialGradient
-          id={`${id}-fglow`}
-          cx={s.vpx}
-          cy={s.horizon}
-          r={s.w * 0.4}
-          gradientTransform={`translate(${s.vpx} ${s.horizon}) scale(1 0.3) translate(${-s.vpx} ${-s.horizon})`}
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0" stopColor={p.fieldGlow} stopOpacity=".55" />
-          <stop offset="1" stopColor={p.fieldGlow} stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id={`${id}-road`} x1="0" y1={s.horizon} x2="0" y2={s.h} gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor={p.road[0]} />
-          <stop offset=".3" stopColor={p.road[1]} />
-          <stop offset="1" stopColor={p.road[2]} />
-        </linearGradient>
-        <linearGradient id={`${id}-paint`} x1="0" y1={s.horizon} x2="0" y2={s.h} gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor={p.paint} stopOpacity=".25" />
-          <stop offset=".5" stopColor={p.paint} stopOpacity=".55" />
-          <stop offset="1" stopColor={p.paint} stopOpacity=".8" />
-        </linearGradient>
-        <linearGradient id={`${id}-trees`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset=".35" stopColor={p.trees[0]} />
-          <stop offset="1" stopColor={p.trees[1]} />
-        </linearGradient>
-        <linearGradient id={`${id}-trees2`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset=".35" stopColor={p.treesNear[0]} />
-          <stop offset="1" stopColor={p.treesNear[1]} />
-        </linearGradient>
-        {shapes.map((d, i) => (
-          <path key={i} id={`${id}-t${i}`} d={d} />
-        ))}
-        {lights && (
-          <radialGradient id={`${id}-lamp`}>
-            <stop offset="0" stopColor="#fff6e8" stopOpacity=".95" />
-            <stop offset=".18" stopColor="#ffe3bd" stopOpacity=".55" />
-            <stop offset="1" stopColor="#ffd9a8" stopOpacity="0" />
-          </radialGradient>
-        )}
-      </defs>
-
-      <rect width={s.w} height={s.horizon + 2} fill={`url(#${id}-sky)`} />
-      <rect width={s.w} height={s.horizon + 2} fill={`url(#${id}-glow)`} />
-      <rect y={s.horizon - s.h * 0.12} width={s.w} height={s.h * 0.12 + 2} fill={`url(#${id}-warm)`} />
-
-      <g fill={`url(#${id}-trees)`}>
-        {treeSpots(s, "far").map((t, i) => (
-          <use key={i} href={`#${id}-t${t.v}`} transform={place(t)} />
-        ))}
-      </g>
-      <path d={hedge(s)} fill={p.trees[1]} />
-      <rect y={s.horizon} width={s.w} height={s.h - s.horizon} fill={`url(#${id}-field)`} />
-      <rect y={s.horizon} width={s.w} height={s.h - s.horizon} fill={`url(#${id}-fglow)`} />
-      <g fill={`url(#${id}-trees2)`} opacity=".92">
-        {treeSpots(s, "near").map((t, i) => (
-          <use key={i} href={`#${id}-t${t.v}`} transform={place(t)} />
-        ))}
-      </g>
-      <path d={g.rows.join("")} stroke={p.rows} strokeOpacity=".05" strokeWidth="1" fill="none" />
-
-      <polygon points={g.road} fill={`url(#${id}-road)`} />
-      <g fill={`url(#${id}-paint)`}>
-        {g.edges.map((e, i) => (
-          <polygon key={i} points={e} opacity=".7" />
-        ))}
-        {g.dashes.map((d, i) => (
-          <polygon key={`d${i}`} points={d} />
-        ))}
-      </g>
-
-      {lights && (
-        <g>
-          <ellipse
-            cx={lights.x}
-            cy={lights.y + lights.scale * 2.2}
-            rx={lights.scale * 0.7}
-            ry={lights.scale * 2.4}
-            fill="#ffe3bd"
-            opacity=".08"
-          />
-          <ellipse cx={lights.x} cy={lights.y} rx={lights.scale * 9} ry={lights.scale * 2.6} fill={`url(#${id}-lamp)`} opacity=".55" />
-          <circle cx={lights.x - lights.sep / 2} cy={lights.y} r={lights.scale * 2.4} fill={`url(#${id}-lamp)`} />
-          <circle cx={lights.x + lights.sep / 2} cy={lights.y} r={lights.scale * 2.4} fill={`url(#${id}-lamp)`} />
-          <circle cx={lights.x - lights.sep / 2} cy={lights.y} r={Math.max(0.9, lights.scale * 0.16)} fill="#fff8ee" />
-          <circle cx={lights.x + lights.sep / 2} cy={lights.y} r={Math.max(0.9, lights.scale * 0.16)} fill="#fff8ee" />
-        </g>
-      )}
-    </svg>
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${s.w} ${s.h}" width="${s.w}" height="${s.h}" preserveAspectRatio="xMidYMax slice">` +
+    `<defs>${defs}</defs>${body}</svg>\n`
   );
 }
 
-/** The three compositions used on the page (docs/PLAN.md section 9 framing). */
+/**
+ * The three compositions used on the page (docs/PLAN.md section 9 framing), by file name in
+ * public/scenes/. The hero switches to the tall one at (max-aspect-ratio: 4/5).
+ */
 export const scenes = {
-  heroDesktop: { id: "rs-hd", w: 1600, h: 900, horizon: 540, vpx: 1152, roadL: 860, roadR: 1540, tone: "dusk", lights: 11, seed: 7 },
-  heroMobile: { id: "rs-hm", w: 900, h: 1600, horizon: 900, vpx: 486, roadL: 110, roadR: 830, tone: "dusk", lights: 9, seed: 3 },
-  dawn: { id: "rs-dw", w: 1600, h: 900, horizon: 560, vpx: 800, roadL: 470, roadR: 1130, tone: "dawn", seed: 19 },
+  "hero-wide": { w: 1600, h: 900, horizon: 540, vpx: 1152, roadL: 860, roadR: 1540, tone: "dusk", lights: 11, seed: 7 },
+  "hero-tall": { w: 900, h: 1600, horizon: 900, vpx: 486, roadL: 110, roadR: 830, tone: "dusk", lights: 9, seed: 3 },
+  dawn: { w: 1600, h: 900, horizon: 560, vpx: 800, roadL: 470, roadR: 1130, tone: "dawn", seed: 19 },
 } satisfies Record<string, SceneSpec>;

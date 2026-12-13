@@ -47,8 +47,8 @@ html.lenis body {
 .intro {
   display: none;
 }
-html.intro .intro,
-html.intro-done .intro {
+html.zg-intro .intro,
+html.zg-intro-done .intro {
   display: block;
 }
 .intro {
@@ -60,7 +60,7 @@ html.intro-done .intro {
   clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 0 58%, 100% 58%, 100% 58%, 0 58%, 0 58%);
   animation: zg-intro-open 340ms var(--ease-move) 860ms both;
 }
-html.intro-done .intro {
+html.zg-intro-done .intro {
   opacity: 0;
   visibility: hidden;
   transition:

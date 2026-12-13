@@ -34,43 +34,42 @@ section[tabindex="-1"]:focus {
   inset: 0;
   transform-origin: 72% 60%;
 }
+/* The scene files keep their aspect ratio and crop like preserveAspectRatio="xMidYMax slice". */
 .scene {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
 }
-.scene--tall {
-  display: none;
-}
+/* Fog textures carry their own colour and repeat sideways. They are backgrounds, not masks: a
+ * mask image is fetched in CORS mode and would miss its preload. The soft vertical fade is a
+ * gradient-only mask, which loads nothing. */
 .hero-mist {
   position: absolute;
   left: -6%;
   right: -6%;
   pointer-events: none;
-  /* The texture repeats sideways; a soft vertical fade keeps the layer from showing an edge. */
-  -webkit-mask-repeat: repeat-x, no-repeat;
-  mask-repeat: repeat-x, no-repeat;
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
+  background-repeat: repeat-x;
 }
 .hero-mist--far {
   height: 360px;
   bottom: calc(var(--hz) - 64px);
-  background: rgb(169 193 221 / 0.34);
-  -webkit-mask-image: url(/textures/mist-far.webp), linear-gradient(transparent, #000 30%, #000 55%, transparent);
-  mask-image: url(/textures/mist-far.webp), linear-gradient(transparent, #000 30%, #000 55%, transparent);
-  -webkit-mask-size: 1600px 360px, 100% 100%;
-  mask-size: 1600px 360px, 100% 100%;
+  background-image: url(/textures/mist-far.webp);
+  background-size: 1600px 360px;
+  opacity: 0.34;
+  -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 55%, transparent);
+  mask-image: linear-gradient(transparent, #000 30%, #000 55%, transparent);
 }
 .hero-mist--near {
   height: 300px;
   bottom: calc(var(--hz) - 230px);
-  background: rgb(205 220 236 / 0.16);
-  -webkit-mask-image: url(/textures/mist-near.webp), linear-gradient(transparent, #000 30%, #000 60%, transparent);
-  mask-image: url(/textures/mist-near.webp), linear-gradient(transparent, #000 30%, #000 60%, transparent);
-  -webkit-mask-size: 1600px 300px, 100% 100%;
-  mask-size: 1600px 300px, 100% 100%;
+  background-image: url(/textures/mist-near.webp);
+  background-size: 1600px 300px;
+  opacity: 0.16;
+  -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 60%, transparent);
+  mask-image: linear-gradient(transparent, #000 30%, #000 60%, transparent);
 }
 .hero-scrim {
   position: absolute;
@@ -147,23 +146,15 @@ section[tabindex="-1"]:focus {
   .hero-scene-inner {
     transform-origin: 54% 56%;
   }
-  .scene--wide {
-    display: none;
-  }
-  .scene--tall {
-    display: block;
-  }
   .hero-mist--far {
     height: 240px;
     bottom: calc(var(--hz) - 40px);
-    -webkit-mask-size: 1066px 240px, 100% 100%;
-    mask-size: 1066px 240px, 100% 100%;
+    background-size: 1066px 240px;
   }
   .hero-mist--near {
     height: 200px;
     bottom: calc(var(--hz) - 160px);
-    -webkit-mask-size: 1066px 200px, 100% 100%;
-    mask-size: 1066px 200px, 100% 100%;
+    background-size: 1066px 200px;
   }
   .hero-scrim {
     background: linear-gradient(

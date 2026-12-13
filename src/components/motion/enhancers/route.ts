@@ -8,6 +8,8 @@ const route: Enhancer = (el, { reduce }) => {
   if (reduce) return;
   const map = el.querySelector(".map-svg");
   if (!map) return;
+  // Already on screen or passed: leave the route drawn instead of wiping it in front of the reader.
+  if (map.getBoundingClientRect().top < window.innerHeight) return;
 
   el.dataset.route = "hidden";
   const io = new IntersectionObserver(

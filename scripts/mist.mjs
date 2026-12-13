@@ -4,8 +4,10 @@
  * horizontally, so CSS can drift them sideways at two rates. White with alpha, denser near the
  * ground. Deterministic (seeded), so re-running gives the same files.
  *
- * Output: public/textures/mist-far.webp, public/textures/mist-near.webp, rendered at half size:
- * the fog is soft, so CSS shows them at twice their pixel width (background-size) for free.
+ * Output: public/textures/mist-far.webp, public/textures/mist-near.webp, rendered at a quarter
+ * of their display size: the fog is soft and only its alpha is used (as a CSS mask), so the
+ * browser scales it up four times for free and the files stay a few KB (the far layer is the
+ * hero's largest paint, so its bytes sit on the LCP path).
  * Also assets/og/mist.png, the same fog as a PNG for the Open Graph image (Satori reads PNG).
  * Usage: node scripts/mist.mjs
  */
@@ -46,7 +48,7 @@ function lattice(px, py, rnd) {
  * width × height texture; cells = lattice cells across the width at the base octave.
  * Each octave doubles the cells, so every octave still wraps at the texture edge.
  */
-function mist({ width, height, cells, octaves, seed, floor, gain, maxAlpha, groundBias, stretch }) {
+function mist({ width, height, cells, octaves, seed, floor, gain, maxAlpha, groundBias, stretch }, [r, g, b]) {
   const rnd = mulberry32(seed);
   const layers = Array.from({ length: octaves }, (_, k) => {
     const cx = cells * 2 ** k;
@@ -71,9 +73,9 @@ function mist({ width, height, cells, octaves, seed, floor, gain, maxAlpha, grou
       a = a * a * (3 - 2 * a);
       a *= falloff * top * maxAlpha;
       const i = (y * width + x) * 4;
-      buf[i] = 236;
-      buf[i + 1] = 241;
-      buf[i + 2] = 247;
+      buf[i] = r;
+      buf[i + 1] = g;
+      buf[i + 2] = b;
       // ±0.5 LSB dither so the soft alpha never bands.
       buf[i + 3] = Math.max(0, Math.min(255, Math.round(Math.min(1, a) * 255 + (rnd() - 0.5))));
     }
@@ -81,16 +83,20 @@ function mist({ width, height, cells, octaves, seed, floor, gain, maxAlpha, grou
   return buf;
 }
 
+// colour: the layer's fog tint on the page (the hero CSS sets each layer's opacity).
 const layers = [
-  { name: "mist-far", width: 800, height: 180, cells: 4, octaves: 5, seed: 7, floor: 0.3, gain: 0.5, maxAlpha: 0.5, groundBias: 0.9, stretch: 3.5 },
-  { name: "mist-near", width: 800, height: 150, cells: 3, octaves: 5, seed: 23, floor: 0.36, gain: 0.55, maxAlpha: 0.62, groundBias: 0.8, stretch: 4.5 },
+  { name: "mist-far", colour: [169, 193, 221], width: 400, height: 90, cells: 4, octaves: 5, seed: 7, floor: 0.3, gain: 0.5, maxAlpha: 0.5, groundBias: 0.9, stretch: 3.5 },
+  { name: "mist-near", colour: [205, 220, 236], width: 400, height: 75, cells: 3, octaves: 5, seed: 23, floor: 0.36, gain: 0.55, maxAlpha: 0.62, groundBias: 0.8, stretch: 4.5 },
 ];
+const WHITE = [236, 241, 247];
+const white = {};
 
 for (const l of layers) {
-  const raw = mist(l);
+  const raw = mist(l, l.colour);
+  white[l.name] = await sharp(mist(l, WHITE), { raw: { width: l.width, height: l.height, channels: 4 } }).blur(0.8).png().toBuffer();
   const info = await sharp(raw, { raw: { width: l.width, height: l.height, channels: 4 } })
-    .blur(1.2)
-    .webp({ quality: 60, alphaQuality: 100, effort: 6 })
+    .blur(0.8)
+    .webp({ quality: 40, alphaQuality: 72, effort: 6 })
     .toFile(join(OUT, `${l.name}.webp`));
   console.log(`${l.name}.webp ${info.width}×${info.height} ${(info.size / 1024).toFixed(1)} KB`);
 }
@@ -98,8 +104,8 @@ for (const l of layers) {
 // The Open Graph renderer reads PNG, not WebP: one combined layer at half size (the card
 // shows it at 1200 wide), palette-quantised to stay well inside the 500 KB OG bundle limit.
 mkdirSync(join(root, "assets/og"), { recursive: true });
-const far = await sharp(join(OUT, "mist-far.webp")).resize(600, 135).toBuffer();
-const near = await sharp(join(OUT, "mist-near.webp")).resize(600, 112).toBuffer();
+const far = await sharp(white["mist-far"]).resize(600, 135).toBuffer();
+const near = await sharp(white["mist-near"]).resize(600, 112).toBuffer();
 const og = await sharp({ create: { width: 600, height: 135, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
   .composite([{ input: far, top: 0, left: 0 }, { input: near, top: 23, left: 0 }])
   .png({ compressionLevel: 9, palette: true, quality: 70, dither: 1 })

@@ -11,6 +11,8 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "images": "node scripts/optimize-images.mjs",
+    "scenes": "node --no-warnings scripts/scenes.mjs",
+    "mist": "node scripts/mist.mjs",
     "fonts": "python scripts/fonts.py",
     "measure:js": "node scripts/measure-js.mjs",
     "check": "npm run typecheck && npm run lint && npm test"

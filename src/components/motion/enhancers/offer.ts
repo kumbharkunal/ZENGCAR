@@ -8,6 +8,9 @@ import type { Enhancer } from "../types";
  */
 const offer: Enhancer = (el, { ScrollTrigger, reduce }) => {
   if (reduce) return;
+  // Live mode changes the section's height. If the reader is already in or past it (a fast first
+  // scroll, a reload, a link), it stays in its complete static form rather than jump under them.
+  if (el.getBoundingClientRect().top < window.innerHeight) return;
   const steps = [...el.querySelectorAll<HTMLElement>(".offer-step")];
   const odo = el.querySelector<HTMLElement>(".offer-odo");
   const label = el.querySelector<HTMLElement>(".offer-stage-label");
@@ -41,7 +44,7 @@ const offer: Enhancer = (el, { ScrollTrigger, reduce }) => {
     }),
   );
 
-  // Arriving mid-section (a reload, a link): start from the step already under the reading line.
+  // After a refresh (fonts, resize), start from the step already under the reading line.
   const sync = () => {
     let idx = 0;
     triggers.forEach((t, i) => {

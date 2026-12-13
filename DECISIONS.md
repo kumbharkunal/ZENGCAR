@@ -28,8 +28,8 @@ Calls made while building, newest last. Design calls made in planning are in `do
 - **OG card reads its files at module scope.** Under Cache Components a file read inside the handler made the route dynamic; at module scope it prerenders at build. It shows the hero photo once that exists.
 
 ## Phases 2 to 6: build
-- **Procedural road instead of AI photos.** Without the Chrome extension there is no ChatGPT, so the hero and final CTA draw a blue-hour (and dawn) road in SVG at build time: a 7 m road, 3 m dashes with 4.5 m gaps, true perspective, eucalyptus rows, one oncoming car's headlights. The hero's largest paint is then the headline text, which is good for LCP.
-- **Mist is a mask on a solid colour, not a background image**, so it can never become the LCP element; a vertical fade in the mask keeps the layers from showing an edge.
+- **Procedural road instead of AI photos.** Without the Chrome extension there is no ChatGPT, so the hero and final CTA draw a blue-hour (and dawn) road in SVG at build time: a 7 m road, 3 m dashes with 4.5 m gaps, true perspective, eucalyptus rows, one oncoming car's headlights. (Phase 8: the scenes moved to static files; see below.)
+- **Mist was a mask on a solid colour** with a vertical fade in the mask. (Phase 8 made it a background image: Chrome counts mask images for LCP too, and fetches them in CORS mode.)
 - **Hero composition switches by aspect ratio** (portrait at 4:5 or taller gets the tall scene and stacked content), so tablets in portrait get the phone composition.
 - **Lane rail in royal on day and mist on night.** Azure stays rare (doctrine C2).
 - **Offer stage changes per step, not on a continuous scrub.** Each step sets `data-stage`; CSS transitions move the fill and hatch, so a fast scroll retargets them instead of queueing tweens. While the stage runs, the step figures are visually hidden (screen readers still read them) and each step reads as a caption, so no figure shows twice.
@@ -41,3 +41,14 @@ Calls made while building, newest last. Design calls made in planning are in `do
 - **Map from OpenStreetMap, attributed, with no road names except the flyover.** OSM names the nearest main road Bhai Parmanand Marg while the address says Kaimri–Mangali Road; showing both would look like a contradiction. Phones crop in around the pin so labels stay readable.
 - **WhatsApp button hides over the footer**, which has its own WhatsApp link (it was covering the footer text).
 - **Two sections in the same band share one gap** instead of stacking two section paddings.
+
+## Phase 8: performance (13 Dec 2026)
+The first production Lighthouse run (mobile) scored Performance 62: the page stayed white until 3.8 s, the far mist was the LCP at 3.5 s, and TBT was 750 ms.
+- **The intro blanked the page.** The root state class `intro` also matched the overlay's own `.intro { display: none }`, so on a first visit the whole document was hidden until the 1.5 s timer ended, and the intro itself never showed. The root classes are now `zg-intro` and `zg-intro-done`.
+- **Road scenes are static SVG files** (`src/lib/scene.ts`, written by `npm run scenes` to `public/scenes/`), shown with `<picture>` and `<img>`. Inline, the three scenes were about 60 KB of HTML, repeated inside the RSC payload, plus about 600 elements to hydrate. The HTML is now 280 KB (was 416 KB) and 26 KB with Brotli (was 52 KB). A phone downloads only the tall hero (2.6 KB Brotli), and the dawn scene loads lazily. A unit test fails if a scene file is stale.
+- **Mist is a background image, not a mask.** Chrome counts mask images as LCP candidates and fetches them in CORS mode, so the preload never matched and the far mist painted late as the LCP. As backgrounds (colour baked into the texture, opacity on the layer, a gradient-only mask for the fade) they use their preloads. The textures are now a quarter of display size: 14 KB together, was 43 KB.
+- **The motion runtime loads on the first input** (scroll, touch, key, pointer or mouse move), or at once when the page opens mid-scroll or on an anchor. Its setup (GSAP, ScrollTrigger and the enhancers measuring the page) no longer competes with the first seconds of load on a slow phone. Two guards stop it changing what the reader is already looking at:
+  - The offer stage goes live only if the reader hasn't reached it yet, because live mode changes the section's height.
+  - The map route stays drawn if it is already on screen.
+- **Offer steps dim by colour, not opacity.** axe flagged the 0.28 opacity at 1.6:1. Inactive labels are now #80858c (3.46:1, large text) and notes #6b7077 (4.65:1).
+- **The phone offer stage sticks at the top edge** with the nav height as padding, so steps scrolling past never show in the strip under the nav.
