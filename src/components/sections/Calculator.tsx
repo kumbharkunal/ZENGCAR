@@ -185,7 +185,7 @@ export function Calculator() {
                 onChange={(e) => onText(e.target.value)}
                 onBlur={onBlur}
                 aria-invalid={showInvalid || undefined}
-                aria-describedby={`${uid}-help${showInvalid ? ` ${uid}-err` : ""}`}
+                aria-describedby={`${uid}-help${showInvalid ? ` ${uid}-err` : ""}${clamped ? ` ${uid}-note` : ""}`}
               />
             </div>
             <input
@@ -212,16 +212,16 @@ export function Calculator() {
                 {copy.invalid}
               </p>
             )}
-            {clamped && <p className="field-note">{clamped === "high" ? copy.tooHigh : copy.tooLow}</p>}
+            {clamped && (
+              <p id={`${uid}-note`} className="field-note">
+                {clamped === "high" ? copy.tooHigh : copy.tooLow}
+              </p>
+            )}
           </div>
         )}
-
-        <p className="calc-dec t-small" data-offer="dec-2026">
-          {copy.december}
-        </p>
       </div>
 
-      <div className="calc-results">
+      <div className="calc-results" data-fab-hide>
         {quote ? (
           <div className="calc-figures">
             <div className="calc-main">

@@ -29,7 +29,7 @@ export const faqItems: FaqItem[] = [
   {
     id: "after",
     question: "What happens after five years?",
-    answer: "You return the car and 50% of what you paid comes back to you. On the ₹4.20 lakh Nexon CNG offer, that's ₹2.10 lakh.",
+    answer: "You return the car and get 50% of what you paid back. On the ₹4.20 lakh Nexon CNG offer, that's ₹2.10 lakh.",
     ask: "What happens at the end of the five years?",
     sources: [sources.halfPlan, sources.instagramProfile],
     todo: "TODO(client): can a customer keep or buy the car instead? When is the refund paid?",

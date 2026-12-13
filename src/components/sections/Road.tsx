@@ -48,12 +48,6 @@ export function Road() {
         </header>
 
         <div className="road-body">
-          <div className="road-hud" aria-hidden="true">
-            <span className="road-hud-label">{year}</span>
-            <span className="odo road-hud-odo" data-value="5" dangerouslySetInnerHTML={{ __html: odometerHTML("5") }} />
-            <span className="road-hud-of">of 5</span>
-          </div>
-
           <ol className="road-steps">
             {[choose, pay, home].map((step, i) => (
               <li key={step.id} className="road-step" data-side={i % 2 ? "right" : "left"}>
@@ -72,6 +66,7 @@ export function Road() {
               <div className="road-card">
                 <h3 className="t-title">{drive.title}</h3>
                 <p className="text-2">{drive.body}</p>
+                <p className="road-asks-lead">{copy.asksLead}</p>
                 <ul className="road-asks">
                   {copy.asks.map((ask) => (
                     <li key={ask.label}>
@@ -93,6 +88,12 @@ export function Road() {
                     <Stone year={n} label={year} />
                   </span>
                 ))}
+              </div>
+              {/* The year counter rides beside the road, level with the car, in the space next to Years 2 to 4. */}
+              <div className="road-hud" aria-hidden="true">
+                <span className="road-hud-label">{year}</span>
+                <span className="odo road-hud-odo" data-value="5" dangerouslySetInnerHTML={{ __html: odometerHTML("5") }} />
+                <span className="road-hud-of">of 5</span>
               </div>
             </li>
 

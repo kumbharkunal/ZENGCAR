@@ -24,6 +24,8 @@ export interface SceneSpec {
   tone: Tone;
   /** Depth (in near-distances) of an oncoming car's headlights. Dusk only. */
   lights?: number;
+  /** Share of the width, from the left, kept nearly clear of trees, because the hero text sits there. */
+  calm?: number;
   seed: number;
 }
 
@@ -142,10 +144,11 @@ function treeSpots(s: SceneSpec, layer: "far" | "near"): TreeSpot[] {
   const u = s.h / 900;
   const spots: TreeSpot[] = [];
   for (let x = -12 * u; x < s.w + 12 * u; x += (far ? 5 + rand() * 9 : 9 + rand() * 12) * u) {
+    const quiet = s.calm ? Math.min(1, Math.max(0, x) / (s.w * s.calm)) ** 3 : 1;
     const density = far
       ? 0.55 + 0.45 * Math.sin(x / (s.w * 0.061) + s.seed) * Math.cos(x / (s.w * 0.027) + s.seed * 1.7)
       : Math.sin(x / (s.w * 0.11) + s.seed) - 0.5;
-    if (far ? rand() > density : density < 0 || rand() < 0.25) continue;
+    if (far ? rand() > density * quiet : density < 0 || quiet < 0.6 || rand() < 0.25) continue;
     const nearRoad = Math.min(1, Math.abs(x - s.vpx) / (s.w * 0.035));
     const k = (far ? 0.5 + rand() * 0.5 : 0.95 + rand() * 0.55) * u * (0.35 + 0.65 * nearRoad);
     spots.push({ x, y: s.horizon + (far ? 1 : 3) * u, k, v: Math.floor(rand() * 6), flip: rand() < 0.5 });
@@ -288,7 +291,7 @@ export function sceneSVG(s: SceneSpec): string {
  * public/scenes/. The hero switches to the tall one at (max-aspect-ratio: 4/5).
  */
 export const scenes = {
-  "hero-wide": { w: 1600, h: 900, horizon: 540, vpx: 1152, roadL: 860, roadR: 1540, tone: "dusk", lights: 11, seed: 7 },
+  "hero-wide": { w: 1600, h: 900, horizon: 540, vpx: 1152, roadL: 860, roadR: 1540, tone: "dusk", lights: 11, seed: 7, calm: 0.55 },
   "hero-tall": { w: 900, h: 1600, horizon: 900, vpx: 486, roadL: 110, roadR: 830, tone: "dusk", lights: 9, seed: 3 },
   dawn: { w: 1600, h: 900, horizon: 560, vpx: 800, roadL: 470, roadR: 1130, tone: "dawn", seed: 19 },
 } satisfies Record<string, SceneSpec>;

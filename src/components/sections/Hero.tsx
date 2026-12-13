@@ -48,7 +48,7 @@ export function Hero() {
 
         <div className="hero-bottom">
           <p className="t-body-l hero-lead hero-line" style={line()}>
-            {hero.lead}
+            {hero.leadStart} <strong>{hero.leadStrong}</strong>
           </p>
           <div className="hero-ctas hero-line" style={line()}>
             <a className="btn btn-primary" href="#calculator">

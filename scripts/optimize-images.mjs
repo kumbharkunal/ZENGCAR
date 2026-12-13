@@ -44,7 +44,8 @@ const jobs = [
   // ZenGcar's own reels: frames cropped face-free at capture (docs/ASSET_SOURCES.md).
   { key: "carNexon", from: ["client/car-nexon.jpg"], out: "car-nexon.jpg", ratio: null, maxWidth: 720, quality: 90 },
   { key: "carAura", from: ["client/car-aura.jpg"], out: "car-aura.jpg", ratio: null, maxWidth: 720, quality: 90 },
-  { key: "carGrandVitara", from: ["client/car-grand-vitara.jpg"], out: "car-grand-vitara.jpg", ratio: null, maxWidth: 720, quality: 90 },
+  // The top strip of this frame is a cut-off line of banner text, so it is cropped away.
+  { key: "carGrandVitara", from: ["client/car-grand-vitara.jpg"], out: "car-grand-vitara.jpg", ratio: 4 / 3, region: [0, 0.12, 1, 0.88], maxWidth: 720, quality: 90 },
   { key: "carScorpioN", from: ["client/car-scorpio-n.jpg"], out: "car-scorpio-n.jpg", ratio: null, maxWidth: 720, quality: 90 },
   { key: "carBolero", from: ["client/car-bolero.jpg"], out: "car-bolero.jpg", ratio: null, maxWidth: 720, quality: 90 },
   { key: "shopfront", from: ["client/shopfront.jpg"], out: "shopfront.jpg", ratio: null, maxWidth: 720, quality: 90 },
@@ -53,16 +54,21 @@ const jobs = [
   { key: "lotMahindra", from: ["client/lot-mahindra.jpg"], out: "lot-mahindra.jpg", ratio: null, maxWidth: 720, quality: 90 },
 ];
 
-function cropBox(w, h, ratio, focus) {
-  if (!ratio) return { left: 0, top: 0, width: w, height: h };
-  if (w / h > ratio) {
-    const cw = Math.round(h * ratio);
-    const left = focus === "left" ? 0 : focus === "right" ? w - cw : Math.round((w - cw) / 2);
-    return { left, top: 0, width: cw, height: h };
+function cropBox(w, h, ratio, focus, region) {
+  // The region first (fractions of the source), then the ratio crop inside it.
+  const x0 = region ? Math.round(region[0] * w) : 0;
+  const y0 = region ? Math.round(region[1] * h) : 0;
+  const rw = region ? Math.min(w - x0, Math.round(region[2] * w)) : w;
+  const rh = region ? Math.min(h - y0, Math.round(region[3] * h)) : h;
+  if (!ratio) return { left: x0, top: y0, width: rw, height: rh };
+  if (rw / rh > ratio) {
+    const cw = Math.round(rh * ratio);
+    const left = focus === "left" ? 0 : focus === "right" ? rw - cw : Math.round((rw - cw) / 2);
+    return { left: x0 + left, top: y0, width: cw, height: rh };
   }
-  const ch = Math.round(w / ratio);
-  const top = focus === "top" ? 0 : focus === "bottom" ? h - ch : Math.round((h - ch) / 2);
-  return { left: 0, top, width: w, height: ch };
+  const ch = Math.round(rw / ratio);
+  const top = focus === "top" ? 0 : focus === "bottom" ? rh - ch : Math.round((rh - ch) / 2);
+  return { left: x0, top: y0 + top, width: rw, height: ch };
 }
 
 mkdirSync(OUT, { recursive: true });
@@ -76,7 +82,7 @@ for (const job of jobs) {
     continue;
   }
   const meta = await sharp(src).metadata();
-  const box = cropBox(meta.width, meta.height, job.ratio, job.focus);
+  const box = cropBox(meta.width, meta.height, job.ratio, job.focus, job.region);
   const width = Math.min(job.maxWidth, box.width);
   const outPath = join(OUT, job.out);
   const info = await sharp(src)

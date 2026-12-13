@@ -13,12 +13,12 @@ export interface Delivery {
  * so the site links to them and shows no picture of people (TODO(client): consent, CLIENT_CHECKLIST 17).
  */
 export const deliveries: Delivery[] = [
-  { date: "2026-12-09", label: "A new car handed over", source: sources.delivery9Dec },
-  { date: "2026-11-25", label: "One customer, two cars", source: sources.delivery25Nov },
-  { date: "2026-11-16", label: "A new car unveiled", source: sources.delivery16Nov },
+  { date: "2026-12-09", label: "New car handed over", source: sources.delivery9Dec },
+  { date: "2026-11-25", label: "Two cars, one customer", source: sources.delivery25Nov },
+  { date: "2026-11-16", label: "New car unveiled", source: sources.delivery16Nov },
   { date: "2026-11-11", label: "Keys handed over", source: sources.delivery11Nov },
-  { date: "2026-11-09", label: "Another car handed over", source: sources.delivery9Nov },
-  { date: "2026-10-26", label: "A Mahindra Thar ROXX handed over", source: sources.tharRoxx },
+  { date: "2026-11-09", label: "New car handed over", source: sources.delivery9Nov },
+  { date: "2026-10-26", label: "Mahindra Thar ROXX handed over", source: sources.tharRoxx },
 ];
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

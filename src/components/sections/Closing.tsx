@@ -9,7 +9,7 @@ import { helloMessage, waUrl } from "@/lib/whatsapp";
 /** Final call to action (dawn) over the same road at first light. */
 export function FinalCta() {
   return (
-    <section className="final" data-theme="dawn" data-nav="visit" aria-labelledby="final-title">
+    <section className="final" data-theme="dawn" data-nav="visit" aria-labelledby="final-title" data-fab-hide>
       <div className="final-scene" aria-hidden="true">
         <FinalBackdrop />
       </div>
@@ -107,7 +107,7 @@ export function Footer() {
             </ul>
             <a className="btn btn-primary btn-sm footer-wa" href={waUrl(helloMessage)}>
               <WhatsAppGlyph className="h-4 w-4" />
-              {nav.chat}
+              {footer.whatsapp}
             </a>
           </div>
         </div>

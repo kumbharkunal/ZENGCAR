@@ -32,14 +32,14 @@ Calls made while building, newest last. Design calls made in planning are in `do
 - **Mist was a mask on a solid colour** with a vertical fade in the mask. (Phase 8 made it a background image: Chrome counts mask images for LCP too, and fetches them in CORS mode.)
 - **Hero composition switches by aspect ratio** (portrait at 4:5 or taller gets the tall scene and stacked content), so tablets in portrait get the phone composition.
 - **Lane rail in royal on day and mist on night.** Azure stays rare (doctrine C2).
-- **Offer stage changes per step, not on a continuous scrub.** Each step sets `data-stage`; CSS transitions move the fill and hatch, so a fast scroll retargets them instead of queueing tweens. While the stage runs, the step figures are visually hidden (screen readers still read them) and each step reads as a caption, so no figure shows twice.
+- **Offer stage changes per step, not on a continuous scrub.** Each step sets `data-stage`; CSS transitions move the fill and hatch, so a fast scroll retargets them instead of queueing tweens. While the stage runs, the step figures are visually hidden (screen readers still read them) and each step reads as a caption; the stage shows the active step's label above its figure (Phase 7).
 - **Car outlines redrawn to scale**: a generic 4 m compact SUV and sedan (height, wheelbase and wheel size to proportion), no make or model.
-- **The road is built in the browser from the step markers**: path sampled once, car placed by lookup, no MotionPath or DrawSVG plugin. The car holds 55% of the screen height while the road moves under it, parks past the Year 5 stone, and the year counter shows only while it drives. On phones the counter is a round badge over the road so it never covers text.
+- **The road is built in the browser from the step markers**: path sampled once, car placed by lookup, no MotionPath or DrawSVG plugin. The car holds 55% of the screen height while the road moves under it, parks past the Year 5 stone, and the year counter rides beside it (Phase 7).
 - **Lease or buy stacks on phones** (topic, then both answers, ZenGcar's framed) instead of a Buying/Leasing toggle: nothing hidden behind a control.
 - **Cars filter uses a short CSS rise** on the re-rendered row instead of GSAP Flip: one plugin fewer for the same effect.
 - **Selected states stay quieter than the CTA on night** (segmented control, filter chips), so the WhatsApp button stays the brightest thing in the band.
 - **Map from OpenStreetMap, attributed, with no road names except the flyover.** OSM names the nearest main road Bhai Parmanand Marg while the address says Kaimri–Mangali Road; showing both would look like a contradiction. Phones crop in around the pin so labels stay readable.
-- **WhatsApp button hides over the footer**, which has its own WhatsApp link (it was covering the footer text).
+- **WhatsApp button hides over the footer**, which has its own WhatsApp link (it was covering the footer text). Phase 7 extends this to every in-section WhatsApp button.
 - **Two sections in the same band share one gap** instead of stacking two section paddings.
 
 ## Phase 8: performance (13 Dec 2026)
@@ -59,5 +59,23 @@ The first production Lighthouse run (mobile) scored Performance 62: the page sta
   
   This was tested with labelled stand-ins at 390 and 1440 px, then removed. `npm run images` now also deletes a master whose raw file is gone, so a removed image can't ship.
 - **Anchors land under the nav, once.** `html` has `scroll-padding-top: 88px` and every `[id]` also had `scroll-margin-top: 88px`. Browsers and Lenis add the two, so sections landed 176 px down (found by the e2e suite). Only the `html` padding stays, which also keeps keyboard focus clear of the fixed nav.
-- **The nav stays in view after a trip started from it.** Focus moves to the target section and the page travels down, which used to hide the nav at once, so the next link was out of reach. A click on a nav link, or a menu link, now holds the nav in view until scrolling settles. A wheel, touch or key from the reader releases it at once.
+- **Only the reader's own scrolling hides the nav.** Focus moves to a section after a nav trip and the page travels down, which used to hide the nav at once, so the next link was out of reach. A first fix held the nav until scrolling settled, and still lost the race now and then in the full e2e run. The nav now hides only after a wheel, a touch drag or a scroll key within the last 800 ms, so a trip the page makes (a nav link, focus, a reload) never hides it.
 - **`html[data-motion="on"]`** marks the moment every enhancer is set up. The e2e suite and the screenshot script wait for it instead of guessing.
+- **The offer re-syncs on every scroll update.** A fast flick on iPhone could jump clean over the last step's band, so the stage stayed one step behind. A watcher over the whole section now works out the active step from the scroll position on every update and as it leaves in either direction.
+
+## Phase 7: polish after the blind critic (13 Dec 2026)
+A fresh critic subagent scored the screenshots 7.05 (jury weights; the plan's gate is 8). Its fixes, all within the truth rules:
+- **Year counter beside the road.** The phone badge and the desktop pill sat over the road and hid the Year 2 stone, so the stones read 3, 2, 3, 4, 5. The counter now sits in the drive step's empty cell beside Years 2 to 4, a large figure that sticks level with the car. It fills the blank column the critic also flagged, and never covers a stone or text.
+- **The offer figure has its label.** The stage shows the active step's label above the figure, kept to one line so a longer label never moves the page. The legend gained a key for the outline ("The car's price"), which shows from the first step; the other two keys arrive with the hatch.
+- **"Your net" became "Your cost for five years"** in the offer, its legend and the calculator. "Net" read as finance jargon.
+- **Hero lead.** The half that comes back is set in the brighter colour and weight. The phone scrim darkens the road from just below the headlights, so the road lines no longer cross the text. The wide scene keeps its left 55% nearly clear of trees (`calm` in `src/lib/scene.ts`), and the desktop scrim is a little deeper.
+- **Opaque menu sheet** (#101317): the hero showed through at 97%.
+- **The WhatsApp button steps aside** wherever a section shows its own WhatsApp button (`[data-fab-hide]`: the calculator results, the visit buttons, the closing section). It had covered the calculator's small print on phones. The FAQ list keeps a 46rem measure, which also keeps its marks clear of the button on wide screens.
+- **Car buttons line up** at the bottom of every card. The Grand Vitara frame drops a strip of cut-off banner text (`region` in `scripts/optimize-images.mjs`, now implemented).
+- **Calculator figures line up** through a shared subgrid when one label wraps.
+- **Copy**: "Recent handovers" (was "Drive today", which read as same-day delivery) with plainer row labels; "Watch customer reviews on Instagram" (the card held links, not words); "Ask us about" before the road's question chips, so the group reads as a verb and object; the footer button says "Chat on WhatsApp".
+- **Neutral play marks** on reel links. The colour Instagram mark stays on the follow button and in the footer.
+- **The December note shows once**, in the cars section.
+- **Visit buttons stack evenly** at every width, directions first, and the shopfront photo spans the column.
+- **The closing road fades into the footer's night** instead of stopping at a hard edge.
+- **The desktop nav pill sits on the content grid's edges.**

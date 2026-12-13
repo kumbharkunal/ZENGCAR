@@ -44,7 +44,9 @@ const offer: Enhancer = (el, { ScrollTrigger, reduce }) => {
     }),
   );
 
-  // After a refresh (fonts, resize), start from the step already under the reading line.
+  // The step under the reading line, worked out from the scroll position. A fast flick can jump
+  // clean over a step's band without toggling it, so the whole section re-syncs on every update
+  // and once more as it leaves in either direction.
   const sync = () => {
     let idx = 0;
     triggers.forEach((t, i) => {
@@ -53,10 +55,19 @@ const offer: Enhancer = (el, { ScrollTrigger, reduce }) => {
     show(idx);
   };
   sync();
+  const watch = ScrollTrigger.create({
+    trigger: el,
+    start: "top bottom",
+    end: "bottom top",
+    onUpdate: sync,
+    onLeave: sync,
+    onLeaveBack: sync,
+  });
   ScrollTrigger.addEventListener("refresh", sync);
 
   return () => {
     ScrollTrigger.removeEventListener("refresh", sync);
+    watch.kill();
     triggers.forEach((t) => t.kill());
     el.classList.remove("is-live");
     delete el.dataset.stage;

@@ -2,7 +2,7 @@
  * Dawn band: drive today, proof, questions, visit us, the last call; then the footer.
  * ------------------------------------------------------------------------- */
 
-/* ---- Drive today ----------------------------------------------------------------- */
+/* ---- Recent handovers ------------------------------------------------------------- */
 .deliveries-grid {
   display: grid;
   gap: 48px;
@@ -135,7 +135,7 @@
   text-underline-offset: 0.25em;
   transition: text-decoration-color var(--dur-hover-out) var(--ease-out);
 }
-.reel-links img {
+.reel-links svg {
   flex: none;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -169,7 +169,9 @@
   display: grid;
   gap: 40px;
 }
+/* A reading measure, which also keeps the open/close marks clear of the WhatsApp button. */
 .faq-list {
+  max-width: 46rem;
   border-top: 1px solid var(--line);
 }
 .faq-item {
@@ -372,14 +374,17 @@ html.motion-ready .visit[data-route="hidden"] .map-route-reveal {
   font-weight: 560;
   font-variant-numeric: tabular-nums lining-nums;
 }
+/* One even stack, directions first, at every width: no ragged wrap. */
 .visit-actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  justify-self: stretch;
   gap: 12px;
+  max-width: 26rem;
   margin-top: 8px;
 }
 .visit-photo {
   display: grid;
+  justify-self: stretch;
   gap: 8px;
   margin: 16px 0 0;
 }
@@ -412,6 +417,16 @@ html.motion-ready .visit[data-route="hidden"] .map-route-reveal {
   position: absolute;
   inset: 0;
   z-index: -1;
+}
+/* The road runs on into the night of the footer instead of stopping at a hard edge. */
+.final::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: min(22svh, 200px);
+  background: linear-gradient(180deg, rgb(10 12 15 / 0) 0%, rgb(10 12 15 / 0.6) 55%, var(--color-ink-950) 100%);
+  pointer-events: none;
 }
 .final-content {
   display: grid;

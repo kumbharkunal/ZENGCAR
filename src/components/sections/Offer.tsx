@@ -85,6 +85,10 @@ export function Offer() {
             </svg>
             <div className="offer-legend">
               <span>
+                <i className="sw sw-price" />
+                {copy.legendPrice}
+              </span>
+              <span>
                 <i className="sw sw-net" />
                 {copy.legendNet}
               </span>

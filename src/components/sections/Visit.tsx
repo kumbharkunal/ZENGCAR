@@ -83,7 +83,7 @@ export function Visit() {
               {site.phone.display}
             </a>
           </p>
-          <div className="visit-actions">
+          <div className="visit-actions" data-fab-hide>
             <a className="btn btn-primary" href={site.address.mapsUrl} target="_blank" rel="noopener">
               {copy.directions}
             </a>

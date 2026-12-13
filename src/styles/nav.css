@@ -317,7 +317,12 @@ html:not(.js) .nav-burger {
   }
 }
 @media (min-width: 64rem) {
+  /* The pill's edges sit on the content grid's edges, so it lines up with every section below. */
+  .nav {
+    padding-inline: var(--gutter);
+  }
   .nav-pill {
+    max-width: var(--content-max);
     height: 64px;
     padding-inline: 24px 10px;
   }
@@ -362,7 +367,7 @@ html:not(.js) .nav-burger {
   flex-direction: column;
   padding: 88px 24px 24px;
   border-radius: var(--radius-panel);
-  background: rgb(16 19 23 / 0.97);
+  background: #101317;
   color: var(--fg);
   overflow-y: auto;
   overscroll-behavior: contain;

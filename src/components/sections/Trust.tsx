@@ -14,7 +14,17 @@ function IgMark({ size = 16 }: { size?: number }) {
   return <img src="/social/instagram.svg" alt="" width={size} height={size} loading="lazy" decoding="async" />;
 }
 
-/** Drive today (dawn): their handovers, newest first, each a link to the reel. No faces shown here. */
+/** A small neutral play mark for links to reels. The colour Instagram mark stays on the follow button. */
+function PlayGlyph() {
+  return (
+    <svg className="play-glyph" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+      <circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M6.5 5.2v5.6L11 8z" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** Recent handovers (dawn): newest first, each a link to its reel. No faces shown here. */
 export function Deliveries() {
   const photo = getMedia("lotRow");
   return (
@@ -34,7 +44,7 @@ export function Deliveries() {
                   </time>
                   <span className="delivery-label">{d.label}</span>
                   <span className="delivery-watch t-small">
-                    <IgMark />
+                    <PlayGlyph />
                     {dCopy.watch}
                   </span>
                 </a>
@@ -108,13 +118,13 @@ export function Proof() {
             <ul className="reel-links">
               <li>
                 <a href={sources.customerReview.url} target="_blank" rel="noopener">
-                  <IgMark />
+                  <PlayGlyph />
                   {pCopy.reviewLink}
                 </a>
               </li>
               <li>
                 <a href={sources.repeatCustomer.url} target="_blank" rel="noopener">
-                  <IgMark />
+                  <PlayGlyph />
                   {pCopy.repeatLink}
                 </a>
               </li>

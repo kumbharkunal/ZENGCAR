@@ -32,33 +32,29 @@ export function NavBar() {
     if (!header) return;
     let lastY = window.scrollY;
     let queued = false;
-    // A trip started from the nav or the menu keeps the nav in view until the page settles,
-    // so the reader can pick the next section without scrolling back up for it.
-    let hold = false;
-    let settle = 0;
-    const release = () => {
-      hold = false;
-      window.clearTimeout(settle);
-    };
-    const holdFor = (ms: number) => {
-      hold = true;
-      window.clearTimeout(settle);
-      settle = window.setTimeout(release, ms);
+    // Only the reader's own scrolling hides the nav. Trips started from a link, scroll anchoring
+    // and other scripted scrolls leave it where it is, so the next link is always in reach.
+    let lastInput = -Infinity;
+    const SCROLL_KEYS = new Set([" ", "PageDown", "PageUp", "ArrowDown", "ArrowUp", "Home", "End"]);
+    const onInput = (e: Event) => {
+      if (e instanceof KeyboardEvent && !SCROLL_KEYS.has(e.key)) return;
+      lastInput = performance.now();
     };
     const update = () => {
       queued = false;
       const y = window.scrollY;
       header.dataset.compact = String(y >= 80);
-      if (y < 80 || hold) {
+      if (y < 80) {
         header.dataset.hidden = "false";
         lastY = y;
-        if (hold) holdFor(200);
         return;
       }
       const dy = y - lastY;
       if (Math.abs(dy) > 8) {
-        const pastHero = y > window.innerHeight * 0.7;
-        header.dataset.hidden = String(dy > 0 && pastHero && !header.contains(document.activeElement));
+        if (dy < 0) header.dataset.hidden = "false";
+        else if (y > window.innerHeight * 0.7 && performance.now() - lastInput < 800 && !header.contains(document.activeElement)) {
+          header.dataset.hidden = "true";
+        }
         lastY = y;
       }
     };
@@ -68,22 +64,13 @@ export function NavBar() {
         requestAnimationFrame(update);
       }
     };
-    const onNavClick = (e: MouseEvent) => {
-      if ((e.target as Element | null)?.closest?.('a[href^="#"]')) holdFor(700);
-    };
-    const onTravel = () => holdFor(700);
+    const inputs = ["wheel", "touchmove", "keydown"] as const;
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    header.addEventListener("click", onNavClick);
-    window.addEventListener("zg:scroll-to", onTravel);
-    // The reader taking over ends the hold at once.
-    for (const t of ["wheel", "touchstart", "keydown"]) window.addEventListener(t, release, { passive: true });
+    for (const t of inputs) window.addEventListener(t, onInput, { passive: true });
     return () => {
-      release();
       window.removeEventListener("scroll", onScroll);
-      header.removeEventListener("click", onNavClick);
-      window.removeEventListener("zg:scroll-to", onTravel);
-      for (const t of ["wheel", "touchstart", "keydown"]) window.removeEventListener(t, release);
+      for (const t of inputs) window.removeEventListener(t, onInput);
     };
   }, []);
 
@@ -118,16 +105,14 @@ export function NavBar() {
     );
     document.querySelectorAll<HTMLElement>("[data-nav]").forEach((el) => activeIO.observe(el));
 
-    // The WhatsApp button shows between the hero and the footer (which has its own WhatsApp link).
-    const hero = document.getElementById("top");
-    const foot = document.querySelector("footer");
+    // The WhatsApp button shows between the hero and the footer, and steps aside wherever a
+    // section shows its own WhatsApp button ([data-fab-hide]), so it never covers that content.
     const seen = new Map<Element, boolean>();
     const fabIO = new IntersectionObserver((entries) => {
       for (const e of entries) seen.set(e.target, e.isIntersecting);
       if (fab) fab.dataset.visible = String(![...seen.values()].some(Boolean));
     });
-    if (hero) fabIO.observe(hero);
-    if (foot) fabIO.observe(foot);
+    document.querySelectorAll("#top, footer, [data-fab-hide]").forEach((el) => fabIO.observe(el));
 
     return () => {
       tintIO.disconnect();

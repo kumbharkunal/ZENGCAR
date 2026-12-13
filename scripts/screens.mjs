@@ -28,7 +28,8 @@ const stops = [
   ["08-reviews", "#reviews", 0],
   ["09-faq", "#faq", 0],
   ["10-visit", "#visit", 0.2],
-  ["11-final", "end", 0],
+  ["11-final", ".final", 0],
+  ["12-footer", "end", 0],
 ];
 
 const runs = [
@@ -42,7 +43,14 @@ for (const [name, options] of runs) {
   await context.addInitScript(() => sessionStorage.setItem("zg-intro", "1"));
   const page = await context.newPage();
   await page.goto(url, { waitUntil: "load" });
-  await page.waitForTimeout(1500);
+  // A cold headless browser can take a second or two to paint its first frame, so wait for the
+  // hero's entrance to finish rather than for a fixed time.
+  await page.waitForFunction(
+    () => [...document.querySelectorAll(".hero-line")].every((el) => el.getAnimations().every((a) => a.playState === "finished")),
+    null,
+    { timeout: 30_000 },
+  );
+  await page.waitForTimeout(300);
   const shot = (file) => page.screenshot({ path: join(out, `${name}-${file}.jpg`), type: "jpeg", quality: 80 });
 
   await shot("01-hero");
@@ -79,7 +87,7 @@ for (const [name, options] of runs) {
     await page.waitForTimeout(600);
     await page.locator(".nav-burger").click();
     await page.waitForTimeout(900);
-    await shot("12-menu");
+    await shot("13-menu");
   }
   await context.close();
   console.log(`${name}: saved to docs/screenshots/`);

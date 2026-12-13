@@ -33,7 +33,7 @@ function curve(p: Pt[]): string {
  * small car down it as you scroll, lighting each marker it passes while the HUD counts the years.
  * Without this the section shows a straight road, every stone lit and the car parked at Year 5.
  */
-const road: Enhancer = (el, { gsap, ScrollTrigger, reduce, fine }) => {
+const road: Enhancer = (el, { gsap, reduce, fine }) => {
   if (reduce) return;
   const body = el.querySelector<HTMLElement>(".road-body");
   const list = el.querySelector<HTMLElement>(".road-steps");
@@ -77,7 +77,6 @@ const road: Enhancer = (el, { gsap, ScrollTrigger, reduce, fine }) => {
   let total = 0;
   let year = -1;
   let tween: ReturnType<typeof gsap.to> | null = null;
-  let hudST: ReturnType<typeof ScrollTrigger.create> | null = null;
   const proxy = { y: 0 };
 
   const at = (y: number): Sample => {
@@ -116,7 +115,6 @@ const road: Enhancer = (el, { gsap, ScrollTrigger, reduce, fine }) => {
   const build = () => {
     tween?.scrollTrigger?.kill();
     tween?.kill();
-    hudST?.kill();
 
     const box = body.getBoundingClientRect();
     const olBox = list.getBoundingClientRect();
@@ -181,13 +179,6 @@ const road: Enhancer = (el, { gsap, ScrollTrigger, reduce, fine }) => {
         scrub: fine ? 0.6 : 0.3,
       },
     });
-    // The year counter rides along while the car drives, and bows out once Year 5 has passed it.
-    hudST = ScrollTrigger.create({
-      trigger: body,
-      start: `top+=${y0.toFixed(0)} 80%`,
-      end: `top+=${y5.toFixed(0)} 30%`,
-      onToggle: (self) => el.classList.toggle("hud-on", self.isActive),
-    });
     place();
   };
 
@@ -210,8 +201,6 @@ const road: Enhancer = (el, { gsap, ScrollTrigger, reduce, fine }) => {
     cancelAnimationFrame(raf);
     tween?.scrollTrigger?.kill();
     tween?.kill();
-    hudST?.kill();
-    el.classList.remove("hud-on");
     svg.remove();
     car.remove();
     el.classList.remove("is-live");
