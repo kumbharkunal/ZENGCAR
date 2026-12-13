@@ -1,6 +1,8 @@
+import { getImageProps } from "next/image";
 import { Wordmark } from "@/components/brand/Logo";
 import { WhatsAppGlyph } from "@/components/brand/WhatsAppGlyph";
 import { finalCta, footer, nav } from "@/content/copy";
+import { getMedia } from "@/content/media";
 import { site } from "@/content/site";
 import { helloMessage, waUrl } from "@/lib/whatsapp";
 
@@ -9,8 +11,7 @@ export function FinalCta() {
   return (
     <section className="final" data-theme="dawn" data-nav="visit" aria-labelledby="final-title">
       <div className="final-scene" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="scene" src="/scenes/dawn.svg" alt="" width={1600} height={900} loading="lazy" decoding="async" />
+        <FinalBackdrop />
       </div>
       <div className="container final-content">
         <h2 id="final-title" className="t-display-l">
@@ -29,6 +30,25 @@ export function FinalCta() {
       </div>
     </section>
   );
+}
+
+/** The dawn photograph once it exists (docs/IMAGE_PROMPTS.md), otherwise the procedural dawn road. */
+function FinalBackdrop() {
+  const wide = getMedia("finalRoad");
+  const tall = getMedia("finalRoadMobile");
+  if (wide) {
+    const common = { alt: wide.alt, sizes: "100vw", quality: 70, loading: "lazy" } as const;
+    const { props: wideProps } = getImageProps({ ...common, src: wide.src });
+    const tallSet = tall ? getImageProps({ ...common, src: tall.src }).props.srcSet : undefined;
+    return (
+      <picture>
+        {tallSet && <source media="(max-aspect-ratio: 4/5)" srcSet={tallSet} sizes="100vw" />}
+        <img {...wideProps} alt={wideProps.alt} className="scene" />
+      </picture>
+    );
+  }
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className="scene" src="/scenes/dawn.svg" alt="" width={1600} height={900} loading="lazy" decoding="async" />;
 }
 
 const social = [

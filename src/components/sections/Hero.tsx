@@ -1,5 +1,7 @@
+import { getImageProps } from "next/image";
 import { preload } from "react-dom";
 import { hero } from "@/content/copy";
+import { getMedia } from "@/content/media";
 import { site } from "@/content/site";
 
 const google = site.ratings.find((r) => r.platform === "Google");
@@ -22,11 +24,7 @@ export function Hero() {
       <div className="hero-scene" aria-hidden="true">
         <div className="hero-push">
           <div className="hero-scene-inner">
-            {/* Static SVG files (src/lib/scene.ts): a phone downloads only the tall one. */}
-            <picture>
-              <source media="(max-aspect-ratio: 4/5)" srcSet="/scenes/hero-tall.svg" width={900} height={1600} />
-              <img className="scene" src="/scenes/hero-wide.svg" alt="" width={1600} height={900} fetchPriority="high" />
-            </picture>
+            <HeroBackdrop />
           </div>
         </div>
         <div className="hero-mist hero-mist--far" />
@@ -71,5 +69,32 @@ export function Hero() {
         </div>
       </div>
     </section>
+  );
+}
+
+/**
+ * The mood photographs once `npm run images` has made them (docs/IMAGE_PROMPTS.md), otherwise the
+ * procedural road as static SVG files (src/lib/scene.ts). Either way a phone downloads only the
+ * tall composition, and the image is fetched early at high priority: it is the largest paint.
+ */
+function HeroBackdrop() {
+  const wide = getMedia("heroDesktop");
+  const tall = getMedia("heroMobile");
+  if (wide && tall) {
+    const common = { alt: wide.alt, sizes: "100vw", quality: 82 } as const;
+    const { props: tallProps } = getImageProps({ ...common, src: tall.src });
+    const { props: wideProps } = getImageProps({ ...common, src: wide.src, loading: "eager", fetchPriority: "high" });
+    return (
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcSet={tallProps.srcSet} sizes="100vw" />
+        <img {...wideProps} alt={wideProps.alt} className="scene" />
+      </picture>
+    );
+  }
+  return (
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcSet="/scenes/hero-tall.svg" width={900} height={1600} />
+      <img className="scene" src="/scenes/hero-wide.svg" alt="" width={1600} height={900} fetchPriority="high" />
+    </picture>
   );
 }

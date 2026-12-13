@@ -15,6 +15,15 @@
   background: radial-gradient(70% 55% at 80% 70%, rgb(58 90 128 / 0.22), transparent 72%);
   pointer-events: none;
 }
+/* The dusk interior photograph, once it exists: darkened about 70% so the panel stays the subject. */
+.calc-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.3;
+}
 .calc-panel {
   display: grid;
   gap: 32px;

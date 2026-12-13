@@ -52,3 +52,9 @@ The first production Lighthouse run (mobile) scored Performance 62: the page sta
   - The map route stays drawn if it is already on screen.
 - **Offer steps dim by colour, not opacity.** axe flagged the 0.28 opacity at 1.6:1. Inactive labels are now #80858c (3.46:1, large text) and notes #6b7077 (4.65:1).
 - **The phone offer stage sticks at the top edge** with the nav height as padding, so steps scrolling past never show in the strip under the nav.
+- **The procedural scenes stay; the mood photographs are optional slots.** With the drawn scenes the production page scores 100 on Performance, Accessibility, Best Practices and SEO (PageSpeed Insights, mobile and desktop, 13 Dec 2026). The drawn road also comes straight from the logo's road. So the four ChatGPT images were not generated for the demo, and their prompts stay ready in `docs/IMAGE_PROMPTS.md`. Save one to `public/images/raw/` and run `npm run images`, and the hero, calculator and closing section switch to it with no code change:
+  - The hero needs both crops: `heroDesktop` and `heroMobile`, art-directed, eager, high fetch priority, quality 82.
+  - The calculator places `interiorDusk` dimmed to 30% behind the panel: lazy, quality 55.
+  - The closing section uses `finalRoad`, plus its tall centre crop on portrait screens: lazy, quality 70.
+  
+  This was tested with labelled stand-ins at 390 and 1440 px, then removed. `npm run images` now also deletes a master whose raw file is gone, so a removed image can't ship.
