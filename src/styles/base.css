@@ -133,10 +133,6 @@ button {
   outline-offset: 2px;
 }
 
-[id] {
-  scroll-margin-top: var(--nav-offset);
-}
-
 /* Custom scrollbar. Chrome 121+ ignores ::-webkit-scrollbar when scrollbar-color is set,
  * so scrollbar-color only goes to browsers without the pseudo-element (Firefox). */
 ::-webkit-scrollbar {

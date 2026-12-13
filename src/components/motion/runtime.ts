@@ -95,9 +95,12 @@ export async function start(): Promise<() => void> {
 
   // Positions depend on the final fonts.
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
+  // Every enhancer is set up (the e2e tests and debugging read this).
+  html.dataset.motion = "on";
 
   return () => {
     html.classList.remove("motion-ready");
+    delete html.dataset.motion;
     cleanups.reverse().forEach((fn) => fn());
     ScrollTrigger.getAll().forEach((st) => st.kill());
   };

@@ -15,6 +15,7 @@
     "mist": "node scripts/mist.mjs",
     "fonts": "python scripts/fonts.py",
     "measure:js": "node scripts/measure-js.mjs",
+    "screens": "node scripts/screens.mjs",
     "check": "npm run typecheck && npm run lint && npm test"
   },
   "dependencies": {

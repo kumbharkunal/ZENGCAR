@@ -58,3 +58,6 @@ The first production Lighthouse run (mobile) scored Performance 62: the page sta
   - The closing section uses `finalRoad`, plus its tall centre crop on portrait screens: lazy, quality 70.
   
   This was tested with labelled stand-ins at 390 and 1440 px, then removed. `npm run images` now also deletes a master whose raw file is gone, so a removed image can't ship.
+- **Anchors land under the nav, once.** `html` has `scroll-padding-top: 88px` and every `[id]` also had `scroll-margin-top: 88px`. Browsers and Lenis add the two, so sections landed 176 px down (found by the e2e suite). Only the `html` padding stays, which also keeps keyboard focus clear of the fixed nav.
+- **The nav stays in view after a trip started from it.** Focus moves to the target section and the page travels down, which used to hide the nav at once, so the next link was out of reach. A click on a nav link, or a menu link, now holds the nav in view until scrolling settles. A wheel, touch or key from the reader releases it at once.
+- **`html[data-motion="on"]`** marks the moment every enhancer is set up. The e2e suite and the screenshot script wait for it instead of guessing.

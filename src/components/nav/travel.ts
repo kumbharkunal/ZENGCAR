@@ -1,6 +1,6 @@
 /**
  * Travel to a section. The motion runtime cancels this event when Lenis is running and
- * scrolls with Lenis instead; otherwise the browser scrolls natively (scroll-margin-top
+ * scrolls with Lenis instead; otherwise the browser scrolls natively (scroll-padding-top on <html>
  * handles the nav offset). Focus moves to the section so keyboard users continue from there.
  */
 export function travelTo(id: string) {

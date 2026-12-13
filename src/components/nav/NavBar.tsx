@@ -32,13 +32,27 @@ export function NavBar() {
     if (!header) return;
     let lastY = window.scrollY;
     let queued = false;
+    // A trip started from the nav or the menu keeps the nav in view until the page settles,
+    // so the reader can pick the next section without scrolling back up for it.
+    let hold = false;
+    let settle = 0;
+    const release = () => {
+      hold = false;
+      window.clearTimeout(settle);
+    };
+    const holdFor = (ms: number) => {
+      hold = true;
+      window.clearTimeout(settle);
+      settle = window.setTimeout(release, ms);
+    };
     const update = () => {
       queued = false;
       const y = window.scrollY;
       header.dataset.compact = String(y >= 80);
-      if (y < 80) {
+      if (y < 80 || hold) {
         header.dataset.hidden = "false";
         lastY = y;
+        if (hold) holdFor(200);
         return;
       }
       const dy = y - lastY;
@@ -54,9 +68,23 @@ export function NavBar() {
         requestAnimationFrame(update);
       }
     };
+    const onNavClick = (e: MouseEvent) => {
+      if ((e.target as Element | null)?.closest?.('a[href^="#"]')) holdFor(700);
+    };
+    const onTravel = () => holdFor(700);
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    header.addEventListener("click", onNavClick);
+    window.addEventListener("zg:scroll-to", onTravel);
+    // The reader taking over ends the hold at once.
+    for (const t of ["wheel", "touchstart", "keydown"]) window.addEventListener(t, release, { passive: true });
+    return () => {
+      release();
+      window.removeEventListener("scroll", onScroll);
+      header.removeEventListener("click", onNavClick);
+      window.removeEventListener("zg:scroll-to", onTravel);
+      for (const t of ["wheel", "touchstart", "keydown"]) window.removeEventListener(t, release);
+    };
   }, []);
 
   // Tint from the band under the pill; active link from the section at mid-screen;
