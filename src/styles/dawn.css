@@ -62,13 +62,14 @@
   margin-top: 12px;
 }
 .deliveries-photo {
+  display: grid;
+  gap: 8px;
   margin: 0;
-  overflow: hidden;
-  border-radius: var(--radius-card);
 }
 .deliveries-photo img {
   width: 100%;
   height: auto;
+  border-radius: var(--radius-card);
 }
 @media (max-width: 23.99rem) {
   .delivery {
@@ -461,8 +462,11 @@ html.motion-ready .visit[data-route="hidden"] .map-route-reveal {
 }
 
 /* ---- Footer: the headlight G ------------------------------------------------------- */
+/* The footer overlaps the closing section by a pixel: that section's height can land on a
+   fraction, which left a light seam between the road and the footer. */
 .footer {
   position: relative;
+  margin-top: -1px;
   padding: clamp(72px, 10vw, 128px) 0 calc(32px + env(safe-area-inset-bottom));
   background: var(--color-ink-950);
   overflow: clip;

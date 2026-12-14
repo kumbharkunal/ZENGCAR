@@ -20,6 +20,7 @@ export function Cars() {
       segment: car.segment,
       fuel: car.fuel,
       pay: quote ? formatLakh(quote.payNow) : undefined,
+      price: quote && car.statedPrice ? formatLakh(car.statedPrice) : undefined,
       back: quote ? formatLakh(quote.refund) : undefined,
       label: car.amountLabel,
       image: media ? { src: media.src, alt: media.alt } : null,
@@ -36,7 +37,7 @@ export function Cars() {
           </h2>
           <p className="t-body-l text-2 measure">{copy.intro}</p>
           <p className="cars-dec t-small" data-offer="dec-2026">
-            {calc.december}
+            <strong>{calc.decemberOffer}</strong> {calc.decemberNote}
           </p>
         </header>
       </div>

@@ -59,6 +59,7 @@ export function Deliveries() {
         {photo && (
           <figure className="deliveries-photo">
             <Image src={photo.src} alt={photo.alt} placeholder="blur" sizes="(min-width: 64rem) 560px, 100vw" quality={70} />
+            <figcaption className="t-small text-3">{dCopy.photoCaption}</figcaption>
           </figure>
         )}
       </div>

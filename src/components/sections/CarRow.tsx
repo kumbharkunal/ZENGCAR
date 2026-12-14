@@ -13,6 +13,8 @@ export interface CarCard {
   segment: "Hatchback" | "Sedan" | "SUV";
   fuel?: string;
   pay?: string;
+  /** The car's price as stated with the offer, when there is one. */
+  price?: string;
   back?: string;
   label?: string;
   image: { src: StaticImageData; alt: string } | null;
@@ -134,6 +136,7 @@ export function CarRow({ cards, segments, note, more }: Props) {
                   <p>
                     <span className="car-pay t-num">{c.pay}</span> <span className="text-2">{copy.payOnce}</span>
                   </p>
+                  {c.price && <p className="text-2 t-small">{copy.onCar(c.price)}</p>}
                   <p className="text-2 t-small">
                     <span className="t-num">{c.back}</span> {copy.back}
                   </p>

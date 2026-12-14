@@ -99,9 +99,11 @@ section[tabindex="-1"]:focus {
   margin-top: 20px;
   color: var(--fg-2);
 }
+/* The offer itself, so it grows with the screen: 18 px on phones to 24 px on wide screens. */
 .hero-lead {
   max-width: 34ch;
   margin-top: 20px;
+  font-size: clamp(1.125rem, 0.9rem + 0.6vw, 1.5rem);
   color: var(--fg-2);
 }
 /* The half that comes back is the offer, so it reads first. */

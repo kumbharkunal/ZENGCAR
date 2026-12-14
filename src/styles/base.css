@@ -73,11 +73,14 @@
 /* ---------------------------------------------------------------------------
  * Base
  * ------------------------------------------------------------------------- */
+/* The root paints the band's colour, so the scrollbar gutter and an overscroll never show a
+   light strip beside a dark band. */
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: var(--nav-offset);
   --sb-track: var(--color-mist-50);
+  background-color: var(--sb-track);
 }
 
 html[data-tint="night"],

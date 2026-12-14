@@ -165,7 +165,7 @@ export function Calculator() {
               </svg>
             </div>
             {car.statedPrice ? (
-              <p className="field-help">Quoted with a price of {formatLakh(car.statedPrice)}.</p>
+              <p className="field-help">{copy.statedPrice(car.amountLabel ?? "offer", formatLakh(car.statedPrice))}</p>
             ) : null}
           </div>
         ) : (

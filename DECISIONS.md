@@ -95,3 +95,19 @@ The critic rescored the new screenshots at 7.26. This round takes its remaining 
 - **The FAQ list reaches the grid's edge**; answers keep a 62ch measure.
 - **Tighter desktop rhythm:** section padding `clamp(88px, 10vw, 144px)` (was up to 192 px).
 - **A menu trip survives the motion runtime arriving mid-way.** The runtime loads on the first input, which can be the tap that opens the menu. Its ScrollTrigger refresh jumps to the top to measure and back, and that stopped the trip: the live Pixel 7 run failed this way, and a local probe stopped short in 6 of 8 trips. The runtime now resumes a trip started in the last 4 seconds, two frames after the refresh, because Chromium dropped a smooth scroll started before those jumps reached the compositor. A wheel, touch or key after the trip hands it back to the reader, and nothing resumes it. A new e2e test delays every script by 400 ms to force the race. The probe then landed 18 trips out of 18.
+
+### Round 3 (14 Dec 2026)
+A fresh critic scored round 2 at 7.10 (the three independent runs so far: 7.05, 7.26, 7.10). Its points that need no new facts:
+- **"Half your payment comes back"** (was "Half of it comes back"): beside a whole car, "it" could read as half the car's price.
+- **Car cards give the car's price** where the offer stated one ("on a ₹10.40 lakh car"), and the calculator says "Car price in the October 2026 offer: ₹10.40 lakh" (was "Quoted with a price of").
+- **The December note leads with the offer** in bold, then the caveat.
+- **The hero lead grows with the screen** (18 px on phones, up to 24 px on wide screens): the 50% hook had read small under the headline.
+- **Nav glass at 0.88 (day) and 0.74 (night)**, 0.94 and 0.86 once compact: headings no longer ghost through the pill.
+- **The phone progress dashes fill a faint track** in the lane rail's colours (royal on day, mist on night), so a short line reads as progress rather than a glitch.
+- **The root paints the band's colour**, so the scrollbar gutter (and an overscroll) never shows a light strip beside a dark band.
+- **The footer overlaps the closing section by a pixel.** That section's height can land on a fraction, which left a light seam above the footer.
+- **The lot photo in Recent handovers has a caption** with its source reel's date.
+
+Not taken, and why: per-year facts on the road and per-row handover photos would need facts and face-free frames we don't have; radio cards in the calculator and an FAQ link in the nav are reasonable, but they redesign tested controls late in the build, so they go to phase 2. Photography stays the largest gap (CLIENT_CHECKLIST item 17).
+
+**Performance check.** PageSpeed Insights couldn't be re-run today: its keyless API quota is 0 and the Chrome extension was disconnected. On this laptop (Lighthouse 13, mobile, simulated throttling, medians of 3, 14 Dec), the previous commit (793d934) and round 2 measure the same, 69 with TBT 2.1 and 2.0 s, so the rounds cost nothing. The same laptop gives zengcar.com 34 (LCP 7.2 s, TBT 2.1 s): this machine inflates blocking time for any page, which is why PageSpeed Insights is the reference.

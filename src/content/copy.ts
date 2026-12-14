@@ -54,7 +54,7 @@ export const offer = {
   steps: [
     { key: "price", label: "A new Tata Nexon CNG", stage: "The car's price", note: "The price we quoted with the offer." },
     { key: "pay", label: "You pay once", stage: "Paid up front", note: "One payment covers all five years." },
-    { key: "back", label: "Half of it comes back", stage: "Back after five years", note: "Return the car and you get 50% of your payment back." },
+    { key: "back", label: "Half your payment comes back", stage: "Back after five years", note: "Return the car and you get 50% of your payment back." },
     { key: "net", label: "The other half is your cost", stage: "Your cost for five years", note: "About 20% of the car's price." },
   ],
   cta: "See your numbers",
@@ -121,7 +121,10 @@ export const calc = {
   tooHigh: "For cars above ₹50 lakh, ask us.",
   tooLow: "The calculator starts at ₹5 lakh.",
   invalid: "Enter a price in rupees, like 8,70,000 or 8.7 lakh.",
-  december: "₹21,000 off cars in stock this December. The amounts below are from October, so ask us for today's figure.",
+  /** The car's price as ZenGcar stated it next to the offer amount. */
+  statedPrice: (offer: string, price: string) => `Car price in the ${offer}: ${price}.`,
+  decemberOffer: "₹21,000 off cars in stock this December.",
+  decemberNote: "The amounts below are from October, so ask us for today's figure.",
 };
 
 export const cars = {
@@ -129,6 +132,7 @@ export const cars = {
   intro: "Cars from our recent posts. Ask for today's price on any of them.",
   all: "All",
   payOnce: "once",
+  onCar: (price: string) => `on a ${price} car`,
   back: "back after 5 years",
   askPrice: "Ask for today's price",
   enquire: "Ask about this car",
@@ -144,6 +148,7 @@ export const deliveries = {
   intro: "Handovers from our Instagram, newest first. Tap one to watch its reel.",
   watch: "Watch on Instagram",
   follow: "Follow @zengcar",
+  photoCaption: "New cars on our lot, from our reel of 29 Nov 2026",
 };
 
 export const proof = {
