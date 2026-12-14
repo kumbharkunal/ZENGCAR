@@ -16,14 +16,12 @@
 @property --rail-fill { syntax: "<color>"; inherits: true; initial-value: #1e4f92; }
 @property --sb-track { syntax: "<color>"; inherits: true; initial-value: #f5f7f9; }
 
+/* The band colours switch at once. A transition on <html> re-styles every element on every
+   frame (200 ms frames at 4x CPU on each band crossing); the nav pill keeps its own cross-fade. */
 html {
   scrollbar-gutter: stable;
   --rail-track: rgb(21 24 28 / 0.16);
   --rail-fill: var(--color-royal-600);
-  transition:
-    --sb-track var(--dur-colour) var(--ease-out),
-    --rail-track var(--dur-colour) var(--ease-out),
-    --rail-fill var(--dur-colour) var(--ease-out);
 }
 html[data-tint="dusk"],
 html[data-tint="night"] {
