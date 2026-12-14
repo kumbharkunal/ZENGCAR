@@ -144,7 +144,10 @@ function treeSpots(s: SceneSpec, layer: "far" | "near"): TreeSpot[] {
   const u = s.h / 900;
   const spots: TreeSpot[] = [];
   for (let x = -12 * u; x < s.w + 12 * u; x += (far ? 5 + rand() * 9 : 9 + rand() * 12) * u) {
-    const quiet = s.calm ? Math.min(1, Math.max(0, x) / (s.w * s.calm)) ** 3 : 1;
+    // No trees at all in the first 80% of the calm share, then a short smooth ramp to full density,
+    // so the tree line starts cleanly instead of trailing off in specks.
+    const ramp = s.calm ? Math.min(1, Math.max(0, (x / s.w - 0.8 * s.calm) / (0.2 * s.calm))) : 1;
+    const quiet = ramp * ramp * (3 - 2 * ramp);
     const density = far
       ? 0.55 + 0.45 * Math.sin(x / (s.w * 0.061) + s.seed) * Math.cos(x / (s.w * 0.027) + s.seed * 1.7)
       : Math.sin(x / (s.w * 0.11) + s.seed) - 0.5;

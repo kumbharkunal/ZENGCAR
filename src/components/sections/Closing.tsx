@@ -13,6 +13,8 @@ export function FinalCta() {
       <div className="final-scene" aria-hidden="true">
         <FinalBackdrop />
       </div>
+      {/* The road runs on into the footer's night. A band of its own, so the nav turns dark over it. */}
+      <div className="final-fade" data-theme="night" aria-hidden="true" />
       <div className="container final-content">
         <h2 id="final-title" className="t-display-l">
           {finalCta.title}

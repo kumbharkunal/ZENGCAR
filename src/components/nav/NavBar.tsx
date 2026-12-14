@@ -82,14 +82,24 @@ export function NavBar() {
     if (!header) return;
     const html = document.documentElement;
 
+    // Bands can overlap (the closing road's fade is a night band inside a dawn section), so keep
+    // every band under the pill and let the one latest in the page set the tint.
+    const inBand = new Set<HTMLElement>();
     const tintIO = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          const tint = (e.target as HTMLElement).dataset.theme ?? "day";
-          header.dataset.tint = tint;
-          html.dataset.tint = tint;
+          const el = e.target as HTMLElement;
+          if (e.isIntersecting) inBand.add(el);
+          else inBand.delete(el);
         }
+        let pick: HTMLElement | null = null;
+        for (const el of inBand) {
+          if (!pick || pick.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) pick = el;
+        }
+        if (!pick) return;
+        const tint = pick.dataset.theme ?? "day";
+        header.dataset.tint = tint;
+        html.dataset.tint = tint;
       },
       { rootMargin: "-36px 0px -94% 0px" },
     );

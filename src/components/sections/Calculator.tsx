@@ -228,6 +228,12 @@ export function Calculator() {
               <p className="t-label text-2">{copy.pay}</p>
               <Figure value={formatINR(quote.payNow)} className="t-figure calc-big" />
             </div>
+            {/* The payment as one bar: the half that comes back and the half that is your cost,
+                each over its figure below (the offer section's key: hatched and solid). */}
+            <div className="calc-split" aria-hidden="true">
+              <span className="calc-split-back" style={{ flexGrow: quote.refund }} />
+              <span className="calc-split-cost" style={{ flexGrow: quote.net }} />
+            </div>
             <dl className="calc-pair">
               <div>
                 <dt className="t-label text-2">{copy.back}</dt>

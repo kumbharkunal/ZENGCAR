@@ -79,7 +79,7 @@ export function Visit() {
           </address>
           <p className="text-2">{copy.hours}</p>
           <p className="visit-phone">
-            <a className="link" href={`tel:${site.phone.tel}`}>
+            <a className="link" href={`tel:${site.phone.tel}`} aria-label={`${copy.callLabel} ${site.phone.display}`}>
               {site.phone.display}
             </a>
           </p>
@@ -90,9 +90,6 @@ export function Visit() {
             <a className="btn btn-ghost" href={waUrl(helloMessage)}>
               <WhatsAppGlyph className="h-5 w-5" />
               {copy.whatsapp}
-            </a>
-            <a className="btn btn-ghost" href={`tel:${site.phone.tel}`}>
-              {copy.call}
             </a>
           </div>
           {photo && (

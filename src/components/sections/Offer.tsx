@@ -49,7 +49,7 @@ export function Offer() {
         <div className="offer-body">
           <div className="offer-stage" aria-hidden="true">
             <div className="offer-readout">
-              <p className="offer-stage-label t-label">{last.label}</p>
+              <p className="offer-stage-label t-label">{last.stage}</p>
               <span
                 className="odo t-figure offer-odo"
                 data-value={values.net}
@@ -106,7 +106,7 @@ export function Offer() {
                 className="offer-step"
                 data-step={step.key}
                 data-value={values[step.key]}
-                data-label={step.label}
+                data-label={step.stage}
               >
                 <p className="t-label text-2 offer-step-label">{step.label}</p>
                 <p className="t-figure offer-step-figure">{values[step.key]}</p>

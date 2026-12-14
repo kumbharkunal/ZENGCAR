@@ -67,7 +67,7 @@ export function Road() {
                 <h3 className="t-title">{drive.title}</h3>
                 <p className="text-2">{drive.body}</p>
                 <p className="road-asks-lead">{copy.asksLead}</p>
-                <ul className="road-asks">
+                <ul className="road-asks" data-fab-hide>
                   {copy.asks.map((ask) => (
                     <li key={ask.label}>
                       <a

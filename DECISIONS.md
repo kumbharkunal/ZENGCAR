@@ -70,7 +70,7 @@ A fresh critic subagent scored the screenshots 7.05 (jury weights; the plan's ga
 - **"Your net" became "Your cost for five years"** in the offer, its legend and the calculator. "Net" read as finance jargon.
 - **Hero lead.** The half that comes back is set in the brighter colour and weight. The phone scrim darkens the road from just below the headlights, so the road lines no longer cross the text. The wide scene keeps its left 55% nearly clear of trees (`calm` in `src/lib/scene.ts`), and the desktop scrim is a little deeper.
 - **Opaque menu sheet** (#101317): the hero showed through at 97%.
-- **The WhatsApp button steps aside** wherever a section shows its own WhatsApp button (`[data-fab-hide]`: the calculator results, the visit buttons, the closing section). It had covered the calculator's small print on phones. The FAQ list keeps a 46rem measure, which also keeps its marks clear of the button on wide screens.
+- **The WhatsApp button steps aside** wherever a section shows its own WhatsApp button (`[data-fab-hide]`: the calculator results, the visit buttons, the closing section). It had covered the calculator's small print on phones. Round 2 adds the cars row, the road's question chips and the FAQ list.
 - **Car buttons line up** at the bottom of every card. The Grand Vitara frame drops a strip of cut-off banner text (`region` in `scripts/optimize-images.mjs`, now implemented).
 - **Calculator figures line up** through a shared subgrid when one label wraps.
 - **Copy**: "Recent handovers" (was "Drive today", which read as same-day delivery) with plainer row labels; "Watch customer reviews on Instagram" (the card held links, not words); "Ask us about" before the road's question chips, so the group reads as a verb and object; the footer button says "Chat on WhatsApp".
@@ -79,3 +79,19 @@ A fresh critic subagent scored the screenshots 7.05 (jury weights; the plan's ga
 - **Visit buttons stack evenly** at every width, directions first, and the shopfront photo spans the column.
 - **The closing road fades into the footer's night** instead of stopping at a hard edge.
 - **The desktop nav pill sits on the content grid's edges.**
+
+### Round 2 (14 Dec 2026)
+The critic rescored the new screenshots at 7.26. This round takes its remaining points that need no new facts:
+- **Denser nav glass.** Day fill 0.80 (0.90 once compact), night 0.62 (0.78): headings sliding under the pill no longer compete with its links. The phone progress dashes sit inside the pill, clear of its rounded ends.
+- **The nav tint picks the right band when two overlap.** The observer only reports changes, so over the closing road's fade and the footer the pill stayed light. It now keeps every band under the pill and takes the last one in page order. The fade is a night band of its own (`.final-fade`), so the pill turns dark as the road meets the footer.
+- **The hero lead moved up with the heading** at every width. On phones it sits in the sky, and the road's lines only pass the buttons; the ghost button has a quiet dark fill so they never run through its label.
+- **Calm sky in the wide scene.** No trees in the first 44% of the width, then a short ramp to full density. The cubic falloff left stray specks behind the text.
+- **Offer steps have their own headings** ("You pay once", "Half of it comes back", "The other half is your cost") and the stage keeps the short label ("Paid up front", "Back after five years", "Your cost for five years"), so the same words never show twice.
+- **Calculator split bar.** The two equal figures sit over a bar split in proportion: hatched for the half that comes back, solid for your cost, the same marks as the offer's car. It shows why the two numbers match.
+- **Less WhatsApp.** The floating button also steps aside over the cars row, the road's question chips and the FAQ list. The visit block drops its "Call us" button: the phone number is the call link (44 px tall, read as "Call +91 74044 06692"). Each handover row ends in one play mark; "Watch on Instagram" stays for screen readers.
+- **The December note says what it means:** the ₹21,000 is off cars in stock this December, the amounts shown are from October, so ask for today's figure.
+- **A bigger road on desktop** (60 px wide in a 150 px column, 56 px stones, a 28 × 46 px car), with its call to action under the last step instead of alone on the left.
+- **Unlit stone caps** in charcoal on silver (5.4:1, was 3.7:1).
+- **The FAQ list reaches the grid's edge**; answers keep a 62ch measure.
+- **Tighter desktop rhythm:** section padding `clamp(88px, 10vw, 144px)` (was up to 192 px).
+- **A menu trip survives the motion runtime arriving mid-way.** The runtime loads on the first input, which can be the tap that opens the menu. Its ScrollTrigger refresh jumps to the top to measure and back, and that stopped the trip: the live Pixel 7 run failed this way, and a local probe stopped short in 6 of 8 trips. The runtime now resumes a trip started in the last 4 seconds, two frames after the refresh, because Chromium dropped a smooth scroll started before those jumps reached the compositor. A wheel, touch or key after the trip hands it back to the reader, and nothing resumes it. A new e2e test delays every script by 400 ms to force the race. The probe then landed 18 trips out of 18.

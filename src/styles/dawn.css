@@ -20,39 +20,42 @@
 }
 .delivery {
   display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
-  grid-template-areas:
-    "date label"
-    "date watch";
+  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+  grid-template-areas: "date label watch";
+  align-items: center;
   gap: 2px 16px;
-  padding: 16px 0;
+  min-height: 64px;
+  padding: 12px 0;
   border-bottom: 1px solid var(--line);
 }
 .delivery time {
   grid-area: date;
-  padding-top: 3px;
 }
 .delivery-label {
   grid-area: label;
   font-weight: 560;
   font-stretch: 104%;
 }
+/* One play mark at the row's end; the words are there for screen readers. */
 .delivery-watch {
   grid-area: watch;
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
   color: var(--fg-2);
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 0.2em;
-  transition: text-decoration-color var(--dur-hover-out) var(--ease-out);
+  transition: color var(--dur-hover-out) var(--ease-out);
+}
+.delivery-watch svg {
+  width: 20px;
+  height: 20px;
 }
 @media (hover: hover) and (pointer: fine) {
   .delivery:hover .delivery-watch {
     color: var(--fg);
-    text-decoration-color: currentColor;
     transition-duration: var(--dur-hover-in);
+  }
+  .delivery:hover .delivery-label {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
   }
 }
 .deliveries-follow {
@@ -69,11 +72,10 @@
 }
 @media (max-width: 23.99rem) {
   .delivery {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
-      "date"
-      "label"
-      "watch";
+      "date watch"
+      "label watch";
   }
 }
 @media (min-width: 64rem) {
@@ -169,9 +171,9 @@
   display: grid;
   gap: 40px;
 }
-/* A reading measure, which also keeps the open/close marks clear of the WhatsApp button. */
+/* Full width of its column, so the rules meet the grid's edge; the answers keep a reading measure.
+   The WhatsApp button steps aside while the list is on screen. */
 .faq-list {
-  max-width: 46rem;
   border-top: 1px solid var(--line);
 }
 .faq-item {
@@ -374,12 +376,16 @@ html.motion-ready .visit[data-route="hidden"] .map-route-reveal {
   font-weight: 560;
   font-variant-numeric: tabular-nums lining-nums;
 }
+.visit-phone a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 /* One even stack, directions first, at every width: no ragged wrap. */
 .visit-actions {
   display: grid;
   justify-self: stretch;
   gap: 12px;
-  max-width: 26rem;
   margin-top: 8px;
 }
 .visit-photo {
@@ -419,8 +425,7 @@ html.motion-ready .visit[data-route="hidden"] .map-route-reveal {
   z-index: -1;
 }
 /* The road runs on into the night of the footer instead of stopping at a hard edge. */
-.final::after {
-  content: "";
+.final-fade {
   position: absolute;
   inset: auto 0 0;
   z-index: -1;

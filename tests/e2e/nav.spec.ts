@@ -47,6 +47,22 @@ test.describe("phone menu", () => {
       await expect(page.locator(`#${link.id}`)).toBeFocused();
     }
   });
+
+  test("a trip still lands when the motion code arrives during it", async ({ page }) => {
+    // From here on every script arrives late, as on a slow phone network, so the motion runtime
+    // (woken by the tap on the menu button) is set up while the page is still travelling.
+    await page.waitForLoadState("networkidle");
+    await page.route(/\/_next\/static\/chunks\/.+\.js/, async (route) => {
+      await new Promise((r) => setTimeout(r, 400));
+      await route.continue();
+    });
+    const link = nav.links[4];
+    await page.locator(".nav-burger").click();
+    await page.locator("#nav-sheet").getByRole("link", { name: link.label, exact: true }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-motion", "on", { timeout: 15_000 });
+    await expect.poll(() => topOf(page, `#${link.id}`), { timeout: 10_000 }).toBeGreaterThan(-2);
+    await expect.poll(() => topOf(page, `#${link.id}`), { timeout: 10_000 }).toBeLessThan(140);
+  });
 });
 
 test.describe("desktop nav", () => {

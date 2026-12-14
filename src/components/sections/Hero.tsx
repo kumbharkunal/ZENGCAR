@@ -44,12 +44,12 @@ export function Hero() {
           <p lang="hi" className="hindi hero-hindi hero-line" style={line()}>
             {site.hindi.hero}
           </p>
-        </div>
-
-        <div className="hero-bottom">
           <p className="t-body-l hero-lead hero-line" style={line()}>
             {hero.leadStart} <strong>{hero.leadStrong}</strong>
           </p>
+        </div>
+
+        <div className="hero-bottom">
           <div className="hero-ctas hero-line" style={line()}>
             <a className="btn btn-primary" href="#calculator">
               {hero.primary}

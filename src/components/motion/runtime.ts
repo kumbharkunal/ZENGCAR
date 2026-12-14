@@ -2,6 +2,7 @@ import gsap from "gsap";
 import { CustomEase } from "gsap/CustomEase";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type Lenis from "lenis";
+import { resumeTravel } from "../nav/travel";
 import type { Enhancer, MotionContext } from "./types";
 
 /**
@@ -93,8 +94,16 @@ export async function start(): Promise<() => void> {
     await yieldToMain();
   }
 
-  // Positions depend on the final fonts.
-  document.fonts?.ready.then(() => ScrollTrigger.refresh());
+  // Positions depend on the final fonts. The refresh jumps to the top to measure and back, which
+  // stops a smooth scroll in flight, so a trip the menu started while this was loading carries on
+  // afterwards. Two frames later: a smooth scroll started before those jumps reach the compositor
+  // is dropped by it (seen in Chromium).
+  const settle = () => {
+    ScrollTrigger.refresh();
+    requestAnimationFrame(() => requestAnimationFrame(() => resumeTravel()));
+  };
+  if (document.fonts) document.fonts.ready.then(settle);
+  else settle();
   // Every enhancer is set up (the e2e tests and debugging read this).
   html.dataset.motion = "on";
 

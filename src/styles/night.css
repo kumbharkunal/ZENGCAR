@@ -284,15 +284,32 @@
 .calc-big {
   font-size: clamp(2.75rem, 1.7rem + 4.4vw, 5.25rem);
 }
-/* Both halves share one set of rows, so the figures line up even when one label wraps. */
+.calc-split {
+  display: flex;
+  gap: 16px;
+  height: 10px;
+}
+.calc-split > span {
+  flex-basis: 0;
+  border-radius: 3px;
+}
+.calc-split-back {
+  background: repeating-linear-gradient(135deg, var(--color-azure-500) 0 3px, transparent 3px 7px);
+  box-shadow: inset 0 0 0 1px var(--color-azure-500);
+}
+.calc-split-cost {
+  background: var(--color-azure-500);
+}
+/* Both halves share one set of rows, so the figures line up even when one label wraps. The
+   split bar above draws the line under the big figure, so the pair keeps only its bottom line. */
 .calc-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: auto auto auto;
   gap: 6px 16px;
-  margin: 0;
-  padding: 20px 0;
-  border-block: 1px solid var(--line);
+  margin: -6px 0 0;
+  padding: 0 0 20px;
+  border-bottom: 1px solid var(--line);
 }
 .calc-pair > div {
   display: grid;

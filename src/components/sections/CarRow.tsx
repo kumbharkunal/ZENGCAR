@@ -79,7 +79,7 @@ export function CarRow({ cards, segments, note, more }: Props) {
   };
 
   return (
-    <div className="cars-row">
+    <div className="cars-row" data-fab-hide>
       <div className="container cars-controls">
         <div className="cars-chips" role="group" aria-label={copy.filter}>
           {["All", ...segments].map((s) => (

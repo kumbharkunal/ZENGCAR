@@ -101,6 +101,7 @@ section[tabindex="-1"]:focus {
 }
 .hero-lead {
   max-width: 34ch;
+  margin-top: 20px;
   color: var(--fg-2);
 }
 /* The half that comes back is the offer, so it reads first. */
@@ -112,7 +113,10 @@ section[tabindex="-1"]:focus {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 28px;
+}
+/* A quiet fill, so the road's lines never run through the label. */
+.hero .btn-ghost {
+  background: rgb(10 14 22 / 0.62);
 }
 .hero-proof {
   display: inline-flex;

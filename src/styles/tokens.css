@@ -60,7 +60,7 @@
   /* Layout. */
   --content-max: 1360px;
   --gutter: clamp(20px, 5vw, 96px);
-  --section-pad: clamp(96px, 14vw, 192px);
+  --section-pad: clamp(88px, 10vw, 144px);
   --nav-offset: 88px;
 
   /* Type scale (fluid, doctrine T2). */

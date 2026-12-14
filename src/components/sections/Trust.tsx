@@ -43,9 +43,9 @@ export function Deliveries() {
                     {formatDate(d.date)}
                   </time>
                   <span className="delivery-label">{d.label}</span>
-                  <span className="delivery-watch t-small">
+                  <span className="delivery-watch">
                     <PlayGlyph />
-                    {dCopy.watch}
+                    <span className="sr-only">{dCopy.watch}</span>
                   </span>
                 </a>
               </li>
@@ -145,7 +145,7 @@ export function Faq() {
         <h2 id="faq-title" className="t-display-l">
           {fCopy.title}
         </h2>
-        <div className="faq-list">
+        <div className="faq-list" data-fab-hide>
           {faqItems.map((f) => (
             <details key={f.id} className="faq-item" name="faq">
               <summary>

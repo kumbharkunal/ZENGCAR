@@ -61,8 +61,9 @@ html.menu-open {
   --btn-bg: var(--color-mist-50);
   --btn-bg-hover: #dfe4ea;
   --btn-fg: var(--color-ink-900);
-  --nav-fill-0: rgb(14 18 24 / 0.42);
-  --nav-fill-1: rgb(14 18 24 / 0.64);
+  /* Dense enough that headings sliding under the pill never compete with its links. */
+  --nav-fill-0: rgb(14 18 24 / 0.62);
+  --nav-fill-1: rgb(14 18 24 / 0.78);
   --nav-border: rgb(255 255 255 / 0.14);
   --nav-hi: rgb(255 255 255 / 0.1);
   --nav-ind: rgb(255 255 255 / 0.12);
@@ -105,8 +106,8 @@ html.menu-open {
   --btn-bg: var(--color-royal-600);
   --btn-bg-hover: var(--color-royal-700);
   --btn-fg: var(--color-mist-50);
-  --nav-fill-0: rgb(245 247 249 / 0.62);
-  --nav-fill-1: rgb(245 247 249 / 0.82);
+  --nav-fill-0: rgb(245 247 249 / 0.8);
+  --nav-fill-1: rgb(245 247 249 / 0.9);
   --nav-border: rgb(21 24 28 / 0.08);
   --nav-hi: rgb(255 255 255 / 0.7);
   --nav-ind: rgb(21 24 28 / 0.06);
@@ -286,12 +287,12 @@ html:not(.js) .nav-burger {
   display: none;
 }
 
-/* Scroll progress along the pill's bottom edge (phones and tablets). */
+/* Scroll progress just inside the pill's bottom edge (phones and tablets), clear of its curve. */
 .nav-progress {
   position: absolute;
-  left: 28px;
-  right: 28px;
-  bottom: 0;
+  left: 24px;
+  right: 24px;
+  bottom: 5px;
   height: 2px;
   display: none;
   background: linear-gradient(90deg, currentColor 0 12px, transparent 12px 30px) 0 0 / 30px 2px;

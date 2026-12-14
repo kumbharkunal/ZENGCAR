@@ -369,7 +369,7 @@
 }
 .road.is-live .road-stone:not(.is-lit) .road-stone-cap {
   background: var(--color-silver-300);
-  color: var(--color-grey-600);
+  color: var(--color-charcoal-600);
 }
 .road.is-live .road-stone:not(.is-lit) .road-stone-num {
   color: var(--color-grey-600);
@@ -467,9 +467,44 @@
 }
 
 @media (min-width: 64rem) {
+  /* On wide screens the road is the page's peak, so it is drawn at a size that holds the width. */
   .road {
-    --road-w: 48px;
-    --road-col: 120px;
+    --road-w: 60px;
+    --road-col: 150px;
+  }
+  .road-stone {
+    width: 56px;
+    border-radius: 28px 28px 7px 7px;
+  }
+  .road-stone-cap {
+    padding: 12px 0 6px;
+    font-size: 13px;
+  }
+  .road-stone-num {
+    padding: 6px 0 9px;
+    font-size: 24px;
+  }
+  .road-dot {
+    height: 30px;
+  }
+  .road-dot::before {
+    width: 20px;
+    height: 20px;
+  }
+  .road-parked {
+    width: 28px;
+    height: 46px;
+  }
+  /* The call to action sits under the last step, on the same grid as the steps. */
+  .road-foot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--road-col) minmax(0, 1fr);
+    column-gap: clamp(24px, 4vw, 64px);
+    margin-top: 48px;
+  }
+  .road-foot > * {
+    grid-column: 1;
+    justify-self: end;
   }
   .road-hud {
     grid-column: 3;
@@ -503,9 +538,9 @@
     grid-column: 2;
   }
   .road-car {
-    width: 24px;
-    height: 40px;
-    margin: -20px 0 0 -12px;
+    width: 28px;
+    height: 46px;
+    margin: -23px 0 0 -14px;
   }
 }
 

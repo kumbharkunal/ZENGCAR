@@ -52,10 +52,10 @@ export const offer = {
   title: "Drive More. Worry Less.",
   intro: "We worked through our October offer on a Tata Nexon CNG, from the car's price to what five years cost you.",
   steps: [
-    { key: "price", label: "A new Tata Nexon CNG", note: "The price we quoted with the offer." },
-    { key: "pay", label: "You pay once", note: "One payment covers all five years." },
-    { key: "back", label: "Comes back after five years", note: "Return the car and you get 50% of your payment back." },
-    { key: "net", label: "Your cost for five years", note: "About 20% of the car's price." },
+    { key: "price", label: "A new Tata Nexon CNG", stage: "The car's price", note: "The price we quoted with the offer." },
+    { key: "pay", label: "You pay once", stage: "Paid up front", note: "One payment covers all five years." },
+    { key: "back", label: "Half of it comes back", stage: "Back after five years", note: "Return the car and you get 50% of your payment back." },
+    { key: "net", label: "The other half is your cost", stage: "Your cost for five years", note: "About 20% of the car's price." },
   ],
   cta: "See your numbers",
   source: "October 2026 offer.",
@@ -121,7 +121,7 @@ export const calc = {
   tooHigh: "For cars above ₹50 lakh, ask us.",
   tooLow: "The calculator starts at ₹5 lakh.",
   invalid: "Enter a price in rupees, like 8,70,000 or 8.7 lakh.",
-  december: "₹21,000 off cars in stock this December. Ask us how it applies.",
+  december: "₹21,000 off cars in stock this December. The amounts below are from October, so ask us for today's figure.",
 };
 
 export const cars = {
@@ -166,7 +166,7 @@ export const faq = {
 export const visit = {
   title: "Visit us in Patel Nagar",
   hours: "Message us to fix a time.",
-  call: "Call us",
+  callLabel: "Call",
   whatsapp: "Chat on WhatsApp",
   directions: "Get directions",
   mapLabel: "Map: ZenGcar on Kaimri–Mangali Road, near Detailing Mafia, Patel Nagar, Hisar",
