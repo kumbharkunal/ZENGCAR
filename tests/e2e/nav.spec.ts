@@ -51,7 +51,9 @@ test.describe("phone menu", () => {
   test("a trip still lands when the motion code arrives during it", async ({ page }) => {
     // From here on every script arrives late, as on a slow phone network, so the motion runtime
     // (woken by the tap on the menu button) is set up while the page is still travelling.
-    await page.waitForLoadState("networkidle");
+    // Hydrated first: the nav marks the root with the band's tint once its observer runs.
+    await page.waitForLoadState("load");
+    await page.waitForFunction(() => !!document.documentElement.dataset.tint);
     await page.route(/\/_next\/static\/chunks\/.+\.js/, async (route) => {
       await new Promise((r) => setTimeout(r, 400));
       await route.continue();
