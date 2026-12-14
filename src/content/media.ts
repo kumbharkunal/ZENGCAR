@@ -17,8 +17,8 @@ interface MediaMeta {
 }
 
 const meta = {
-  heroDesktop: { alt: "An empty highway at blue hour, with mist over the fields", kind: "mood" },
-  heroMobile: { alt: "An empty highway at blue hour, with mist over the fields", kind: "mood" },
+  heroDesktop: { alt: "A car with its headlights on, on a misty country road at blue hour", kind: "mood" },
+  heroMobile: { alt: "A car with its headlights on, on a misty country road at blue hour", kind: "mood" },
   interiorDusk: { alt: "", kind: "mood" },
   finalRoad: { alt: "A quiet country road at first light", kind: "mood" },
   finalRoadMobile: { alt: "A quiet country road at first light", kind: "mood" },

@@ -77,6 +77,18 @@ section[tabindex="-1"]:focus {
   background: linear-gradient(90deg, rgb(8 16 30 / 0.66) 0%, rgb(8 16 30 / 0.38) 40%, rgb(8 16 30 / 0) 64%);
 }
 
+/* Over the photographs the sky behind the text is brighter than the drawn scene's: a deeper scrim
+   on the text side and the lead in the brighter colour keep it at 4.5:1 or better. */
+.hero[data-photo] .hero-scrim {
+  background: linear-gradient(90deg, rgb(8 16 30 / 0.74) 0%, rgb(8 16 30 / 0.54) 40%, rgb(8 16 30 / 0) 66%);
+}
+.hero[data-photo] .hero-lead {
+  color: var(--fg);
+}
+.hero[data-photo] :is(.hero-lead, .hero-hindi) {
+  text-shadow: 0 1px 14px rgb(8 16 30 / 0.5);
+}
+
 .hero-content {
   position: relative;
   display: flex;
@@ -175,6 +187,17 @@ section[tabindex="-1"]:focus {
       rgb(10 12 15 / 0) 57%,
       rgb(10 12 15 / 0.7) 69%,
       rgb(10 12 15 / 0.86) 100%
+    );
+  }
+  .hero[data-photo] .hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgb(8 16 30 / 0.5) 0%,
+      rgb(8 16 30 / 0.46) 46%,
+      rgb(8 16 30 / 0) 58%,
+      rgb(10 12 15 / 0) 62%,
+      rgb(10 12 15 / 0.62) 74%,
+      rgb(10 12 15 / 0.82) 100%
     );
   }
   .hero-content {

@@ -2,8 +2,10 @@
 
 AI images are mood only: no ZenGcar people, showroom or specific model. Each prompt runs in a new ChatGPT chat; save the file to `public/images/raw/<filename>` and run `npm run images`.
 
+**Status (14 Dec 2026):** all four generated in ChatGPT (Free plan), one chat each, and in use. ChatGPT returned 1672 × 941 and 941 × 1672 rather than the sizes asked for. Both hero cars carried grille badges, which were removed locally before `npm run images` (DECISIONS.md, "The mood photographs").
 
-There are four images (doctrine I4 bans AI-generated people, so the key-handover shot is gone: their own handover reels do that job; the lane-macro texture had no place left in the day/night rhythm), each generated in a new ChatGPT chat, saved to `public/images/raw/<filename>`, then `npm run images`. None shows ZenGcar's showroom, team, customers or a specific model. Alt text stays generic ("An empty highway at blue hour"). Until they arrive, the page ships on-brand placeholders: CSS blue-hour gradients plus procedural mist (`scripts/mist.mjs`).
+
+There are four images (doctrine I4 bans AI-generated people, so the key-handover shot is gone: their own handover reels do that job; the lane-macro texture had no place left in the day/night rhythm), each generated in a new ChatGPT chat, saved to `public/images/raw/<filename>`, then `npm run images`. None shows ZenGcar's showroom, team, customers or a specific model. Alt text stays generic (now "A car with its headlights on, on a misty country road at blue hour"). Until they arrive, the page ships on-brand placeholders: CSS blue-hour gradients plus procedural mist (`scripts/mist.mjs`).
 
 **1 · `hero-desktop.png` · 2560×1440 (16:9) · Hero at ≥768px (the LCP image) and the OG card background**
 ```

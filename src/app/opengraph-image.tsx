@@ -2,12 +2,15 @@ import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import sharp from "sharp";
 import { LOCKUP_HEIGHT, LOCKUP_WIDTH, lockupSvg } from "@/components/brand/svg-string";
 import { hero, meta } from "@/content/copy";
 
 export const alt = "ZenGcar: brand-new cars on a five-year lease in Hisar";
 export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+// JPEG, not the PNG ImageResponse makes: with the photograph the PNG was about 500 KB, too big for
+// chat previews. The card is prerendered at build time, where sharp (Next's own dependency) runs.
+export const contentType = "image/jpeg";
 
 const dataUri = (mime: string, buf: Buffer) => `data:${mime};base64,${buf.toString("base64")}`;
 
@@ -16,16 +19,17 @@ const dataUri = (mime: string, buf: Buffer) => `data:${mime};base64,${buf.toStri
 const display = await readFile(join(process.cwd(), "assets/og/archivo-display.ttf"));
 const text = await readFile(join(process.cwd(), "assets/og/archivo-text.ttf"));
 const mist = await readFile(join(process.cwd(), "assets/og/mist.png"));
-// The AI hero photo joins the card once it exists; until then the blue-hour gradient stands in.
-const heroPath = join(process.cwd(), "src/assets/images/hero-desktop.jpg");
+// The AI hero photo joins the card once it exists (a softened, card-sized copy that
+// `npm run images` writes); until then the blue-hour gradient stands in.
+const heroPath = join(process.cwd(), "assets/og/hero.jpg");
 const photo = existsSync(heroPath) ? dataUri("image/jpeg", await readFile(heroPath)) : null;
 
-export default async function Image() {
+async function render(): Promise<Uint8Array<ArrayBuffer>> {
   const logo = dataUri("image/svg+xml", Buffer.from(lockupSvg("night")));
   const logoH = 64;
   const logoW = Math.round((LOCKUP_WIDTH / LOCKUP_HEIGHT) * logoH);
 
-  return new ImageResponse(
+  const png = new ImageResponse(
     (
       <div
         style={{
@@ -45,10 +49,14 @@ export default async function Image() {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={dataUri("image/png", mist)} width={1200} height={270} style={{ position: "absolute", left: 0, bottom: 0 }} alt="" />
         )}
+        {/* Explicit edges: Satori ignores the inset shorthand, so the scrim had no size. */}
         <div
           style={{
             position: "absolute",
-            inset: 0,
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
             display: "flex",
             background: "linear-gradient(90deg, rgba(14,26,46,0.92) 0%, rgba(14,26,46,0.7) 48%, rgba(14,26,46,0) 78%)",
           }}
@@ -93,4 +101,16 @@ export default async function Image() {
       ],
     },
   );
+  const jpeg = await sharp(Buffer.from(await png.arrayBuffer()))
+    .jpeg({ quality: 84, mozjpeg: true, chromaSubsampling: "4:4:4" })
+    .toBuffer();
+  return new Uint8Array(jpeg);
+}
+
+// Rendered once at module scope, like the fonts above, so the handler does no uncached work and the
+// card stays prerendered at build time.
+const card = await render();
+
+export default function Image() {
+  return new Response(card, { headers: { "Content-Type": contentType } });
 }

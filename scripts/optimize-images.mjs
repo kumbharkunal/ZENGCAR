@@ -97,6 +97,20 @@ for (const job of jobs) {
   report.push(`  ✓ ${job.key}: ${meta.width}×${meta.height} → ${info.width}×${info.height}, ${(info.size / 1024).toFixed(0)} KB`);
 }
 
+// The share card gets its own softened copy of the hero: card-sized, with the grain blurred away, so
+// its PNG stays small enough for chat previews (WhatsApp is the channel that matters here).
+const OG_HERO = join(root, "assets/og/hero.jpg");
+if (made.has("heroDesktop")) {
+  const og = await sharp(join(OUT, made.get("heroDesktop")))
+    .resize({ width: 1200, height: 675, fit: "cover" })
+    .blur(1.2)
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toFile(OG_HERO);
+  report.push(`  ✓ share card background: assets/og/hero.jpg, ${(og.size / 1024).toFixed(0)} KB`);
+} else if (existsSync(OG_HERO)) {
+  rmSync(OG_HERO);
+}
+
 // Remove every master this run did not make (its job was dropped or its raw file deleted), so a
 // stale image never ships. Raw files are committed, so a fresh clone rebuilds the same set.
 const kept = new Set(made.values());

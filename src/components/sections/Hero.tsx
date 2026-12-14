@@ -18,9 +18,20 @@ export function Hero() {
   preload("/textures/mist-near.webp", { as: "image" });
   let i = 0;
   const line = () => ({ "--i": i++ }) as React.CSSProperties;
+  // The photographs are brighter than the drawn road, so they get their own scrims (sections.css).
+  const photo = !!(getMedia("heroDesktop") && getMedia("heroMobile"));
 
   return (
-    <section id="top" className="hero" data-theme="dusk" data-nav="" data-enhance="hero" aria-labelledby="hero-title" tabIndex={-1}>
+    <section
+      id="top"
+      className="hero"
+      data-theme="dusk"
+      data-nav=""
+      data-enhance="hero"
+      data-photo={photo ? "" : undefined}
+      aria-labelledby="hero-title"
+      tabIndex={-1}
+    >
       <div className="hero-scene" aria-hidden="true">
         <div className="hero-push">
           <div className="hero-scene-inner">
